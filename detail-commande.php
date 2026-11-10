@@ -3,6 +3,11 @@ require 'includes/auth.php';
 exigeRole(['utilisateur']);
 require 'includes/db.php';
 
+function commandeTerminee(string $statut): bool
+{
+    return in_array($statut, ['terminee', 'terminée'], true);
+}
+
 $id = (int) ($_GET['id'] ?? 0);
 $erreur = '';
 $message = '';
@@ -127,8 +132,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $commande['statut_actuel'] === 'en 
     }
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'avis') {
+    if (!commandeTerminee($commande['statut_actuel'])) {
+        $erreur = "Vous ne pouvez laisser un avis que pour une commande terminée.";
+    } else {
+        $dejaAvis = $pdo->prepare('SELECT id FROM avis WHERE commande_id = ?');
+        $dejaAvis->execute([$id]);
+        if ($dejaAvis->fetch()) {
+            $erreur = 'Un avis existe déjà pour cette commande.';
+        } else {
+            $note = (int) ($_POST['note'] ?? 0);
+            $commentaire = trim($_POST['commentaire'] ?? '');
+            if ($note < 1 || $note > 5) {
+                $erreur = 'La note doit être entre 1 et 5.';
+            } elseif ($commentaire === '') {
+                $erreur = 'Le commentaire est obligatoire.';
+            } else {
+                $insertAvis = $pdo->prepare(
+                    'INSERT INTO avis (commande_id, note, commentaire, etat) VALUES (?, ?, ?, ?)'
+                );
+                $insertAvis->execute([$id, $note, $commentaire, 'en_attente']);
+                $message = 'Merci. Votre avis est en attente de validation.';
+            }
+        }
+    }
+}
+
 $req->execute([$id, $_SESSION['id']]);
 $commande = $req->fetch();
+
+$reqAvis = $pdo->prepare('SELECT note, commentaire, etat FROM avis WHERE commande_id = ?');
+$reqAvis->execute([$id]);
+$avis = $reqAvis->fetch();
 
 $reqHist = $pdo->prepare(
     'SELECT statut_actuel, date_heure
@@ -203,6 +238,29 @@ include 'includes/header.php';
         </form>
     <?php } else { ?>
         <p>Vous ne pouvez plus modifier cette commande.</p>
+    <?php } ?>
+
+    <?php if (commandeTerminee($commande['statut_actuel'])) { ?>
+        <h2>Votre avis</h2>
+        <?php if ($avis) { ?>
+            <p>Note : <?php echo (int) $avis['note']; ?> / 5</p>
+            <p><?php echo htmlspecialchars($avis['commentaire']); ?></p>
+            <p>État : <?php echo htmlspecialchars($avis['etat']); ?></p>
+        <?php } else { ?>
+            <form method="post">
+                <input type="hidden" name="action" value="avis">
+                <label for="note">Note (1 à 5)</label>
+                <select name="note" id="note" required>
+                    <option value="">Choisir</option>
+                    <?php for ($n = 1; $n <= 5; $n++) { ?>
+                        <option value="<?php echo $n; ?>"><?php echo $n; ?></option>
+                    <?php } ?>
+                </select>
+                <label for="commentaire">Commentaire</label>
+                <textarea name="commentaire" id="commentaire" required></textarea>
+                <button type="submit">Envoyer mon avis</button>
+            </form>
+        <?php } ?>
     <?php } ?>
 
     <h2>Suivi de la commande</h2>
