@@ -1,6 +1,7 @@
 <?php
 session_start();
 require 'includes/db.php';
+require 'vendor/autoload.php';
 
 $menuId = (int) ($_GET['menu_id'] ?? 0);
 
@@ -34,12 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = trim($_POST['nom'] ?? '');
     $prenom = trim($_POST['prenom'] ?? '');
     $email = trim($_POST['email'] ?? '');
-$gsm = trim($_POST['gsm'] ?? '');
-$adressePrestation = trim($_POST['adresse_prestation'] ?? '');
-$ville = trim($_POST['ville'] ?? '');
-$datePrestation = $_POST['date_prestation'] ?? '';
-$heure = $_POST['heure'] ?? '';
-$lieu = trim($_POST['lieu'] ?? '');
+    $gsm = trim($_POST['gsm'] ?? '');
+    $adressePrestation = trim($_POST['adresse_prestation'] ?? '');
+    $ville = trim($_POST['ville'] ?? '');
+    $datePrestation = $_POST['date_prestation'] ?? '';
+    $heure = $_POST['heure'] ?? '';
+    $lieu = trim($_POST['lieu'] ?? '');
     $nombrePersonnes = (int) ($_POST['nombre_personnes'] ?? 0);
     $kilometres = (float) ($_POST['kilometres'] ?? 0);
 
@@ -70,24 +71,62 @@ $lieu = trim($_POST['lieu'] ?? '');
                 nombre_personnes, prix_menu, prix_livraison, remise, statut_actuel, materiel_prete
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)');
             $insert->execute([
-                $_SESSION['id'], $menu['id'], $nom, $prenom, $email, $gsm,
-                $adressePrestation, $ville, $kilometres, $datePrestation, $heure, $lieu,
-                $nombrePersonnes, $prixMenu, $prixLivraison, $remise, 'en attente'
+                $_SESSION['id'],
+                $menu['id'],
+                $nom,
+                $prenom,
+                $email,
+                $gsm,
+                $adressePrestation,
+                $ville,
+                $kilometres,
+                $datePrestation,
+                $heure,
+                $lieu,
+                $nombrePersonnes,
+                $prixMenu,
+                $prixLivraison,
+                $remise,
+                'en attente'
             ]);
-            
+
             $commandeId = (int) $pdo->lastInsertId();
-            
+
             $hist = $pdo->prepare(
                 'INSERT INTO historique_statut (commande_id, statut_actuel, date_heure) VALUES (?, ?, ?)'
             );
             $hist->execute([$commandeId, 'en attente', date('Y-m-d H:i:s')]);
-            
+
             $stock = $pdo->prepare('UPDATE menu SET stock = stock - 1 WHERE id = ? AND stock > 0');
             $stock->execute([$menu['id']]);
             if ($stock->rowCount() === 0) {
                 throw new Exception('Stock épuisé');
             }
+            $titreMenu = $menu['titre'];
             $pdo->commit();
+            $total = round($prixMenu + $prixLivraison, 2);
+
+            $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+            $mail->isSMTP();
+            $mail->Host = '127.0.0.1';
+            $mail->Port = 1025;
+            $mail->SMTPAuth = false;
+            $mail->setFrom('contact@vite-et-gourmand.test', 'Vite & Gourmand');
+            $mail->addAddress($email);
+            $mail->Subject = 'Confirmation de commande — ' . $titreMenu;
+            $mail->Body =
+                'Bonjour ' . $prenom . ",\n\n"
+                . "Votre commande est enregistrée (statut : en attente).\n\n"
+                . "Menu : " . $titreMenu . "\n"
+                . "Date : " . $datePrestation . ' à ' . $heure . "\n"
+                . "Lieu : " . $lieu . "\n"
+                . "Nombre de personnes : " . $nombrePersonnes . "\n\n"
+                . "Prix menu : " . number_format($prixMenu, 2, ',', ' ') . " €\n"
+                . "Livraison : " . number_format($prixLivraison, 2, ',', ' ') . " €\n"
+                . ($remise > 0 ? "Remise : " . number_format($remise, 2, ',', ' ') . " €\n" : '')
+                . "Total : " . number_format($total, 2, ',', ' ') . " €\n\n"
+                . "L'équipe Vite & Gourmand";
+            $mail->send();
             $message = 'Commande enregistrée (statut : en attente).';
             $requete->execute([$menuId]);
             $menu = $requete->fetch();
@@ -104,11 +143,11 @@ $lieu = trim($_POST['lieu'] ?? '');
 <main>
     <h1>Commander : <?php echo htmlspecialchars($menu['titre']); ?></h1>
     <?php if ($erreur !== '') { ?>
-    <p><?php echo htmlspecialchars($erreur); ?></p>
-<?php } ?>
-<?php if ($message !== '') { ?>
-    <p><?php echo htmlspecialchars($message); ?></p>
-<?php } ?>
+        <p><?php echo htmlspecialchars($erreur); ?></p>
+    <?php } ?>
+    <?php if ($message !== '') { ?>
+        <p><?php echo htmlspecialchars($message); ?></p>
+    <?php } ?>
     <p>Conditions : <?php echo htmlspecialchars($menu['conditions']); ?></p>
     <form method="post" action="commander.php?menu_id=<?php echo (int) $menu['id']; ?>">
 
