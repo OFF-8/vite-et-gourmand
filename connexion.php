@@ -14,6 +14,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['id'] = $utilisateur['id'];
         $_SESSION['role'] = $utilisateur['role'];
         $_SESSION['prenom'] = $utilisateur['prenom'];
+        if (!empty($_SESSION['apres_connexion'])) {
+            $ouAller = $_SESSION['apres_connexion'];
+            unset($_SESSION['apres_connexion']);
+            header('Location: ' . $ouAller);
+            exit;
+        }
         header('Location: index.php');
         exit;
     }
