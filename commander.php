@@ -27,10 +27,88 @@ if (!$menu) {
 $reqUser = $pdo->prepare('SELECT nom, prenom, email, gsm, adresse, ville FROM utilisateur WHERE id = ?');
 $reqUser->execute([$_SESSION['id']]);
 $client = $reqUser->fetch();
+$erreur = '';
+$message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nom = trim($_POST['nom'] ?? '');
+    $prenom = trim($_POST['prenom'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+$gsm = trim($_POST['gsm'] ?? '');
+$adressePrestation = trim($_POST['adresse_prestation'] ?? '');
+$ville = trim($_POST['ville'] ?? '');
+$datePrestation = $_POST['date_prestation'] ?? '';
+$heure = $_POST['heure'] ?? '';
+$lieu = trim($_POST['lieu'] ?? '');
+    $nombrePersonnes = (int) ($_POST['nombre_personnes'] ?? 0);
+    $kilometres = (float) ($_POST['kilometres'] ?? 0);
+
+    if ($nombrePersonnes < (int) $menu['nombre_personnes_min']) {
+        $erreur = 'Nombre de personnes insuffisant pour ce menu.';
+    } elseif ((int) $menu['stock'] <= 0) {
+        $erreur = "Ce menu n'est plus disponible.";
+    } else {
+        if (strcasecmp(trim($ville), 'Bordeaux') === 0) {
+            $prixLivraison = 0;
+        } else {
+            $prixLivraison = 5 + 0.59 * $kilometres;
+        }
+
+        $prixParPersonne = $menu['prix_minimum'] / $menu['nombre_personnes_min'];
+        $sousTotalMenu = $prixParPersonne * $nombrePersonnes;
+        $remise = 0;
+        if ($nombrePersonnes >= $menu['nombre_personnes_min'] + 5) {
+            $remise = round($sousTotalMenu * 0.10, 2);
+        }
+        $prixMenu = round($sousTotalMenu - $remise, 2);
+
+        try {
+            $pdo->beginTransaction();
+            $insert = $pdo->prepare('INSERT INTO commande (
+                utilisateur_id, menu_id, nom, prenom, email, gsm,
+                adresse_prestation, ville, kilometres, date_prestation, heure, lieu,
+                nombre_personnes, prix_menu, prix_livraison, remise, statut_actuel, materiel_prete
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)');
+            $insert->execute([
+                $_SESSION['id'], $menu['id'], $nom, $prenom, $email, $gsm,
+                $adressePrestation, $ville, $kilometres, $datePrestation, $heure, $lieu,
+                $nombrePersonnes, $prixMenu, $prixLivraison, $remise, 'en attente'
+            ]);
+            
+            $commandeId = (int) $pdo->lastInsertId();
+            
+            $hist = $pdo->prepare(
+                'INSERT INTO historique_statut (commande_id, statut_actuel, date_heure) VALUES (?, ?, ?)'
+            );
+            $hist->execute([$commandeId, 'en attente', date('Y-m-d H:i:s')]);
+            
+            $stock = $pdo->prepare('UPDATE menu SET stock = stock - 1 WHERE id = ? AND stock > 0');
+            $stock->execute([$menu['id']]);
+            if ($stock->rowCount() === 0) {
+                throw new Exception('Stock épuisé');
+            }
+            $pdo->commit();
+            $message = 'Commande enregistrée (statut : en attente).';
+            $requete->execute([$menuId]);
+            $menu = $requete->fetch();
+        } catch (Exception $e) {
+            $pdo->rollBack();
+            $erreur = "Impossible d'enregistrer la commande.";
+        }
+    }
+}
 ?>
+
+
 <?php include 'includes/header.php'; ?>
 <main>
     <h1>Commander : <?php echo htmlspecialchars($menu['titre']); ?></h1>
+    <?php if ($erreur !== '') { ?>
+    <p><?php echo htmlspecialchars($erreur); ?></p>
+<?php } ?>
+<?php if ($message !== '') { ?>
+    <p><?php echo htmlspecialchars($message); ?></p>
+<?php } ?>
     <p>Conditions : <?php echo htmlspecialchars($menu['conditions']); ?></p>
     <form method="post" action="commander.php?menu_id=<?php echo (int) $menu['id']; ?>">
 
