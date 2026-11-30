@@ -3,6 +3,10 @@
 Application web de commande de menus traiteur (ECF).  
 Trello : https://trello.com/b/6aed087b01e731d85fcc1ae6
 
+## Dossier jury
+
+Sommaire : [`docs/README.md`](docs/README.md) (manuel, charte, technique, gestion de projet, sécurité, déploiement).
+
 ## Installation locale
 
 ### Prérequis

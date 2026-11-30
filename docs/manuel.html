@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Manuel utilisateur — Vite & Gourmand</title>
+  <style>
+    body { font-family: Georgia, serif; color: #1F1A17; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1, h2, h3 { font-family: Georgia, serif; }
+    code, .url { font-family: Consolas, monospace; background: #F7F3EB; padding: 0.1rem 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #8C2F39; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #8C2F39; color: #fff; }
+    .note { border-left: 4px solid #8C2F39; padding-left: 0.75rem; background: #F7F3EB; }
+    @media print { a[href]::after { content: " (" attr(href) ")"; font-size: 0.85em; } }
+  </style>
+</head>
+<body>
+  <h1>Manuel utilisateur — Vite &amp; Gourmand</h1>
+
+  <p class="note">
+    <strong>URL publique :</strong>
+    <span class="url">À COMPLÉTER après déploiement (voir docs/deploiement.md)</span><br>
+    Exemple local : <span class="url">http://localhost:8000</span>
+  </p>
+
+  <h2>1. Comptes de démonstration</h2>
+  <p>Mot de passe commun : <code>Admin1234!</code></p>
+  <table>
+    <thead>
+      <tr><th>Rôle</th><th>E-mail</th><th>Usage</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Administrateur (José)</td><td>jose.garcia@example.com</td><td>Employés, statistiques</td></tr>
+      <tr><td>Employé (Julie)</td><td>julie.martin@example.com</td><td>Commandes, avis</td></tr>
+      <tr><td>Client (Pierre)</td><td>pierre.dubois@example.com</td><td>Commande, avis</td></tr>
+      <tr><td>Client (Marie)</td><td>marie.durand@example.com</td><td>Commande en attente</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Parcours visiteur</h2>
+  <ol>
+    <li>Ouvrir l’URL du site (accueil).</li>
+    <li>Lire la présentation et les avis validés.</li>
+    <li>Aller dans <strong>Nos menus</strong>, utiliser les filtres (prix, thème, régime).</li>
+    <li>Ouvrir une fiche menu (plats, allergènes, galerie).</li>
+    <li>Page <strong>Contact</strong> : envoyer un message (case RGPD cochée).</li>
+    <li>Consulter Mentions légales et CGV (pied de page).</li>
+  </ol>
+
+  <h2>3. Parcours client</h2>
+  <ol>
+    <li><strong>Inscription</strong> ou connexion avec Pierre / Marie.</li>
+    <li>Depuis une fiche menu → <strong>Commander</strong> (si non connecté : redirection puis retour).</li>
+    <li>Remplir adresse, ville, km, personnes, date, heure, lieu → valider.</li>
+    <li>Vérifier le mail de confirmation (Mailpit en local / boîte réelle en prod).</li>
+    <li><strong>Mon espace</strong> → détail d’une commande : suivi (historique).</li>
+    <li>Si statut <em>en attente</em> : modifier ou annuler (motif obligatoire).</li>
+    <li>Si statut <em>terminée</em> : déposer un avis (note + commentaire).</li>
+    <li>Lien <strong>Télécharger mes données (RGPD)</strong> → fichier JSON.</li>
+  </ol>
+
+  <h2>4. Parcours employé (Julie)</h2>
+  <ol>
+    <li>Connexion Julie → menu <strong>Espace employé</strong>.</li>
+    <li>Filtrer les commandes par statut.</li>
+    <li>Ouvrir une commande → faire avancer le statut (une étape à la fois).</li>
+    <li>Au passage à « livré », cocher éventuellement le prêt de matériel.</li>
+    <li>Modifier ou annuler après contact client (motif + gsm/mail).</li>
+    <li><strong>Modérer les avis</strong> : Valider ou Refuser.</li>
+  </ol>
+
+  <h2>5. Parcours administrateur (José)</h2>
+  <ol>
+    <li>Connexion José → <strong>Administration</strong>.</li>
+    <li>Créer un compte employé (e-mail + mot de passe conforme) ; vérifier le mail sans mot de passe.</li>
+    <li>Désactiver un employé ; contrôler que la connexion est refusée.</li>
+    <li><strong>Statistiques</strong> : graphique commandes par menu (MongoDB) et chiffre d’affaires avec filtres.</li>
+  </ol>
+
+  <h2>6. En cas de problème</h2>
+  <ul>
+    <li>Local : Apache/MySQL XAMPP, Mailpit, fichier <code>.env</code>, <code>php -S localhost:8000</code>.</li>
+    <li>Sync Mongo : <code>php bin/sync-mongo.php</code>.</li>
+    <li>Message « jeton de sécurité » : recharger la page (CSRF).</li>
+  </ul>
+
+  <p><em>Pour le PDF jury : Ctrl+P → Enregistrer au format PDF → docs/manuel.pdf</em></p>
+</body>
+</html>

@@ -33,4 +33,4 @@ Focus clavier : contour visible (`:focus-visible`). Lien d’évitement « Aller
 - Erreur « nombre de personnes » affichée à côté du champ avec `aria-invalid` et `aria-describedby`
 - Résultat : OK
 
-Vérification effectuée au clavier (Tab / Shift+Tab / Entrée), sans souris, sur les quatre pages.
+
