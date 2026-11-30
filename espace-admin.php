@@ -99,6 +99,7 @@ include 'includes/header.php';
 ?>
 <main>
     <h1>Espace administrateur</h1>
+    <p><a href="statistiques.php">Statistiques (graphique et chiffre d'affaires)</a></p>
 
     <?php if ($erreur !== '') { ?>
         <p><?php echo htmlspecialchars($erreur); ?></p>
