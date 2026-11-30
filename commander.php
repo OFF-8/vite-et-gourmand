@@ -21,7 +21,7 @@ $menu = $requete->fetch();
 
 if (!$menu) {
     include 'includes/header.php';
-    echo '<main><h1>Menu introuvable</h1></main>';
+    echo '<main id="contenu"><h1>Menu introuvable</h1></main>';
     include 'includes/footer.php';
     exit;
 }
@@ -30,6 +30,19 @@ $reqUser->execute([$_SESSION['id']]);
 $client = $reqUser->fetch();
 $erreur = '';
 $message = '';
+$erreurs = [];
+
+$nom = $client['nom'];
+$prenom = $client['prenom'];
+$email = $client['email'];
+$gsm = $client['gsm'];
+$adressePrestation = '';
+$ville = $client['ville'];
+$datePrestation = '';
+$heure = '';
+$lieu = '';
+$nombrePersonnes = '';
+$kilometres = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = trim($_POST['nom'] ?? '');
@@ -45,7 +58,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $kilometres = (float) ($_POST['kilometres'] ?? 0);
 
     if ($nombrePersonnes < (int) $menu['nombre_personnes_min']) {
-        $erreur = 'Nombre de personnes insuffisant pour ce menu.';
+        $erreurs['nombre_personnes'] = 'Nombre de personnes insuffisant pour ce menu (minimum '
+            . (int) $menu['nombre_personnes_min'] . ').';
+        $erreur = $erreurs['nombre_personnes'];
     } elseif ((int) $menu['stock'] <= 0) {
         $erreur = "Ce menu n'est plus disponible.";
     } else {
@@ -106,6 +121,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->commit();
             $total = round($prixMenu + $prixLivraison, 2);
 
+            require_once 'includes/mongo.php';
+            if (!syncCommandeMongo($pdo, $commandeId)) {
+                $erreur = 'Commande enregistrée, mais la synchronisation MongoDB a échoué. Lancez php bin/sync-mongo.php';
+            }
+
             $mail = new PHPMailer\PHPMailer\PHPMailer(true);
             $mail->isSMTP();
             $mail->Host = '127.0.0.1';
@@ -140,54 +160,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 <?php include 'includes/header.php'; ?>
-<main>
+<main id="contenu">
     <h1>Commander : <?php echo htmlspecialchars($menu['titre']); ?></h1>
-    <?php if ($erreur !== '') { ?>
-        <p><?php echo htmlspecialchars($erreur); ?></p>
+    <?php if ($erreur !== '' && !isset($erreurs['nombre_personnes'])) { ?>
+        <p role="alert"><?php echo htmlspecialchars($erreur); ?></p>
     <?php } ?>
     <?php if ($message !== '') { ?>
-        <p><?php echo htmlspecialchars($message); ?></p>
+        <p role="status"><?php echo htmlspecialchars($message); ?></p>
     <?php } ?>
     <p>Conditions : <?php echo htmlspecialchars($menu['conditions']); ?></p>
-    <form method="post" action="commander.php?menu_id=<?php echo (int) $menu['id']; ?>">
+    <form method="post" action="commander.php?menu_id=<?php echo (int) $menu['id']; ?>" novalidate>
 
         <label for="nom">Nom</label>
         <input type="text" name="nom" id="nom" required
-            value="<?php echo htmlspecialchars($client['nom']); ?>">
+            value="<?php echo htmlspecialchars($nom); ?>">
 
         <label for="prenom">Prénom</label>
         <input type="text" name="prenom" id="prenom" required
-            value="<?php echo htmlspecialchars($client['prenom']); ?>">
+            value="<?php echo htmlspecialchars($prenom); ?>">
 
         <label for="email">E-mail</label>
         <input type="email" name="email" id="email" required
-            value="<?php echo htmlspecialchars($client['email']); ?>">
+            value="<?php echo htmlspecialchars($email); ?>">
 
         <label for="gsm">Téléphone</label>
         <input type="tel" name="gsm" id="gsm" required
-            value="<?php echo htmlspecialchars($client['gsm']); ?>">
+            value="<?php echo htmlspecialchars($gsm); ?>">
 
         <label for="adresse_prestation">Adresse de prestation</label>
-        <input type="text" name="adresse_prestation" id="adresse_prestation" required>
+        <input type="text" name="adresse_prestation" id="adresse_prestation" required
+            value="<?php echo htmlspecialchars($adressePrestation); ?>">
 
         <label for="ville">Ville</label>
         <input type="text" name="ville" id="ville" required
-            value="<?php echo htmlspecialchars($client['ville']); ?>">
+            value="<?php echo htmlspecialchars($ville); ?>">
 
         <label for="kilometres">Kilomètres (hors Bordeaux)</label>
-        <input type="number" name="kilometres" id="kilometres" step="0.01" min="0" required>
+        <input type="number" name="kilometres" id="kilometres" step="0.01" min="0" required
+            value="<?php echo htmlspecialchars((string) $kilometres); ?>">
 
         <label for="nombre_personnes">Nombre de personnes</label>
-        <input type="number" name="nombre_personnes" id="nombre_personnes" min="1" required>
+        <input type="number" name="nombre_personnes" id="nombre_personnes" min="1" required
+            value="<?php echo htmlspecialchars((string) $nombrePersonnes); ?>"
+            <?php echo isset($erreurs['nombre_personnes']) ? 'aria-invalid="true" aria-describedby="err-personnes"' : ''; ?>>
+        <?php if (isset($erreurs['nombre_personnes'])) { ?>
+            <p class="erreur-champ" id="err-personnes"><?php echo htmlspecialchars($erreurs['nombre_personnes']); ?></p>
+        <?php } ?>
 
         <label for="date_prestation">Date de prestation</label>
-        <input type="date" name="date_prestation" id="date_prestation" required>
+        <input type="date" name="date_prestation" id="date_prestation" required
+            value="<?php echo htmlspecialchars($datePrestation); ?>">
 
         <label for="heure">Heure</label>
-        <input type="time" name="heure" id="heure" required>
+        <input type="time" name="heure" id="heure" required
+            value="<?php echo htmlspecialchars($heure); ?>">
 
         <label for="lieu">Lieu</label>
-        <input type="text" name="lieu" id="lieu" required>
+        <input type="text" name="lieu" id="lieu" required
+            value="<?php echo htmlspecialchars($lieu); ?>">
 
         <button type="submit">Commander</button>
     </form>

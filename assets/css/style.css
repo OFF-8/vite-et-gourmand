@@ -1,20 +1,41 @@
 :root {
-  --bordeaux-fonce: #4a1f2b;
-  --bordeaux: #682c3e;
-  --dore: #c9a227;
-  --creme: #faf6f0;
-  --texte: #2d2424;
+  --texte: #1f1a17;
+  --fond: #f7f3eb;
+  --bordeaux: #8c2f39;
   --blanc: #ffffff;
-  --font-titres: "Cormorant Garamond", serif;
+  --font-titres: "Cormorant Garamond", Georgia, serif;
   --font-texte: "Segoe UI", sans-serif;
 }
 
 body {
-  background-color: var(--creme);
+  background-color: var(--fond);
   color: var(--texte);
   font-family: var(--font-texte);
   margin: 0;
   padding: 0;
+}
+
+a {
+  color: var(--bordeaux);
+}
+
+:focus-visible {
+  outline: 3px solid var(--bordeaux);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--bordeaux);
+  color: var(--blanc);
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 0;
 }
 
 header {
@@ -22,52 +43,86 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 20px;
+  background-color: var(--bordeaux);
 }
 
-header,
-footer {
-  background-color: var(--bordeaux-fonce);
+header a,
+footer a,
+.logo {
+  color: var(--blanc);
+  text-decoration: none;
 }
 
 .logo {
-  color: var(--dore);
-  text-decoration: none;
   font-family: var(--font-titres);
+  font-size: 1.5rem;
 }
 
 header li a {
-  color: var(--blanc);
-  text-decoration: none;
   font-family: var(--font-texte);
-
 }
 
-h1,h2,h3,h4,h5,h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-titres);
+  color: var(--texte);
 }
 
 nav ul {
-    display: flex;
-    list-style: none;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
+  display: flex;
+  list-style: none;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  padding: 1.5rem;
+}
+
+.hero a,
+button,
+.btn {
+  display: inline-block;
+  background-color: var(--bordeaux);
+  color: var(--blanc);
+  border: none;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: var(--font-texte);
+}
+
+.hero a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline-color: var(--texte);
+}
+
+.erreur-champ {
+  color: var(--bordeaux);
+  font-size: 0.95rem;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border: 2px solid var(--bordeaux);
 }
 
 footer {
-  
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 20px;
   gap: 10px;
+  background-color: var(--bordeaux);
   color: var(--blanc);
-  
   font-family: var(--font-texte);
-}
-footer a {
-  color: var(--blanc);
-  text-decoration: none;
 }
 
 #menu-btn {
@@ -81,6 +136,7 @@ footer a {
     border: 1px solid var(--blanc);
     color: var(--blanc);
   }
+
   #menu-nav {
     display: none;
   }
@@ -88,9 +144,11 @@ footer a {
   #menu-nav.open {
     display: block;
   }
+
   header {
     flex-wrap: wrap;
   }
+
   nav ul {
     flex-direction: column;
   }

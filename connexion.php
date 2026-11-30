@@ -26,21 +26,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 include 'includes/header.php';
+$emailSaisi = trim($_POST['email'] ?? '');
 ?>
-<main>
+<main id="contenu">
     <h1>Se connecter</h1>
-    <?php if ($erreur !== '') {
-        echo '<p>' . $erreur . '</p>';
-    } ?>
+    <?php if ($erreur !== '') { ?>
+        <p class="erreur-champ" id="err-connexion" role="alert"><?php echo htmlspecialchars($erreur); ?></p>
+    <?php } ?>
     <p><a href="inscription.php">Créer un compte</a></p>
     <form method="post">
         <p>
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" name="email" required
+                value="<?php echo htmlspecialchars($emailSaisi); ?>"
+                <?php echo $erreur !== '' ? 'aria-invalid="true" aria-describedby="err-connexion"' : ''; ?>>
         </p>
         <p>
             <label for="mot_de_passe">Mot de passe</label>
-            <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" required
+                <?php echo $erreur !== '' ? 'aria-invalid="true" aria-describedby="err-connexion"' : ''; ?>>
         </p>
         <button type="submit">Se connecter</button>
     </form>

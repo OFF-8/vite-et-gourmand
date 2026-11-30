@@ -15,10 +15,11 @@ if (session_status() === PHP_SESSION_NONE) {
 </head>
 
 <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header>
         <a class="logo" href="index.php">Vite & Gourmand</a>
-        <button class="menu-btn" id="menu-btn">Menu</button>
-        <nav id="menu-nav">
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-nav">Menu</button>
+        <nav id="menu-nav" aria-label="Navigation principale">
             <ul>
                 <li><a href="index.php">Accueil</a></li>
                 <li><a href="menus.php">Nos menus</a></li>

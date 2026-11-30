@@ -1,6 +1,11 @@
-document.getElementById('menu-btn').addEventListener('click', function() {
-    document.getElementById('menu-nav').classList.toggle('open');
-});
+var menuBtn = document.getElementById('menu-btn');
+var menuNav = document.getElementById('menu-nav');
+if (menuBtn && menuNav) {
+    menuBtn.addEventListener('click', function () {
+        var ouvert = menuNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    });
+}
 
 var filtres = document.getElementById('filtres');
 if (filtres) {
@@ -28,6 +33,3 @@ if (filtres) {
         document.getElementById('aucun-menu').hidden = visibles !== 0;
     });
 }
-
-
-

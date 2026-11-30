@@ -27,17 +27,26 @@ if ($menu) {
 }
 if (!$menu) {
     include 'includes/header.php';
-    echo '<main><h1>Menu introuvable</h1></main>';
+    echo '<main id="contenu"><h1>Menu introuvable</h1></main>';
     include 'includes/footer.php';
     exit;
 }
 ?>
 <?php include 'includes/header.php'; ?>
-<main>
-    <h1><?php echo $menu['titre']; ?></h1>
-    <p><?php echo $menu['description']; ?></p>
-    <?php foreach ($images as $img) { ?>
-        <img src="<?php echo htmlspecialchars($img['chemin']); ?>" alt="">
+<main id="contenu">
+    <h1><?php echo htmlspecialchars($menu['titre']); ?></h1>
+    <p><?php echo htmlspecialchars($menu['description']); ?></p>
+    <?php
+    $numero = 1;
+    foreach ($images as $img) {
+        $legende = $menu['titre'] . ' — photo ' . $numero;
+        $numero++;
+        ?>
+        <figure>
+            <img src="<?php echo htmlspecialchars($img['chemin']); ?>"
+                 alt="<?php echo htmlspecialchars($legende); ?>">
+            <figcaption><?php echo htmlspecialchars($legende); ?></figcaption>
+        </figure>
     <?php } ?>
     <h2>Thème</h2>
     <p><?php echo $menu['theme']; ?></p>
