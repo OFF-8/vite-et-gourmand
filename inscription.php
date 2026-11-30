@@ -1,9 +1,11 @@
 <?php
 require 'includes/db.php';
 require 'vendor/autoload.php';
+require 'includes/csrf.php';
 $erreur = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $nom = trim($_POST['nom'] ?? '');
     $prenom = trim($_POST['prenom'] ?? '');
     $gsm = trim($_POST['gsm'] ?? '');
@@ -72,6 +74,7 @@ include 'includes/header.php';
         echo '<p>' . $erreur . '</p>';
     } ?>
     <form method="post">
+        <?php echo csrfField(); ?>
         <p>
             <label for="nom">Nom</label>
             <input type="text" id="nom" name="nom" required>

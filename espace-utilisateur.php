@@ -18,6 +18,7 @@ include 'includes/header.php';
 
 <main>
     <h1>Mon espace</h1>
+    <p><a href="export-donnees.php">Télécharger mes données (RGPD)</a></p>
     <?php foreach ($commandes as $c) { ?>
         <article>
             <h2><?php echo htmlspecialchars($c['titre']); ?></h2>

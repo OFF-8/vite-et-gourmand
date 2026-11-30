@@ -1,5 +1,7 @@
 <?php
+session_start();
 require 'includes/db.php';
+require 'includes/csrf.php';
 
 $erreur = '';
 $lienValide = false;
@@ -18,6 +20,7 @@ if ($ligne && $ligne['utilise'] == 0 && strtotime($ligne['expire_le']) >= time()
 if (!$lienValide) {
     $erreur = "Ce lien n'est plus valide.";
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $mot_de_passe = $_POST['mot_de_passe'] ?? '';
     $confirmation = $_POST['confirmation'] ?? '';
 
@@ -51,6 +54,7 @@ require 'includes/header.php';
     <?php } ?>
     <?php if ($lienValide) { ?>
         <form method="post">
+            <?php echo csrfField(); ?>
             <p>
                 <label for="mot_de_passe">Nouveau mot de passe</label>
                 <input type="password" id="mot_de_passe" name="mot_de_passe" required>

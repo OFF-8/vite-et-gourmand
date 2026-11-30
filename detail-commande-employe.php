@@ -3,6 +3,7 @@ require 'includes/auth.php';
 exigeRole(['employe', 'administrateur']);
 require 'includes/db.php';
 require 'vendor/autoload.php';
+require 'includes/csrf.php';
 
 function transitionsPossibles(string $statut, int $materielPrete): array
 {
@@ -51,6 +52,7 @@ if (!$commande) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $action = $_POST['action'] ?? '';
     if ($action === 'annuler') {
         $motif = trim($_POST['motif_annulation'] ?? '');
@@ -84,12 +86,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->commit();
                 $commande['statut_actuel'] = 'annulée';
                 $message = 'Commande annulée.';
+                require_once 'includes/mongo.php';
+                if (!syncCommandeMongo($pdo, $id)) {
+                    $erreur = 'Annulation enregistrée, mais la synchronisation MongoDB a échoué. Lancez php bin/sync-mongo.php';
+                }
             } catch (Exception $e) {
                 if ($pdo->inTransaction()) {
                     $pdo->rollBack();
                 }
                 $erreur = "Impossible d'annuler la commande.";
-            };
+            }
         }
     } elseif ($action === 'modifier') {
         $adressePrestation = trim($_POST['adresse_prestation'] ?? '');
@@ -159,9 +165,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($update->rowCount() > 0) {
                 $message = 'Commande mise à jour.';
+                require_once 'includes/mongo.php';
+                if (!syncCommandeMongo($pdo, $id)) {
+                    $erreur = 'Modification enregistrée, mais la synchronisation MongoDB a échoué. Lancez php bin/sync-mongo.php';
+                }
             } else {
                 $erreur = 'Impossible de modifier cette commande.';
             }
+        }
         }
     } else {
         $nouveau = $_POST['nouveau_statut'] ?? '';
@@ -211,6 +222,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $commande['statut_actuel'] = $nouveau;
                 $commande['materiel_prete'] = $materiel;
                 $commande['restitution_materiel'] = $restitution;
+
+                require_once 'includes/mongo.php';
+                if (!syncCommandeMongo($pdo, $id)) {
+                    $erreur = 'Statut enregistré, mais la synchronisation MongoDB a échoué. Lancez php bin/sync-mongo.php';
+                }
 
                 if ($nouveau === 'terminée' || $nouveau === 'en attente du retour de matériel') {
                     try {
@@ -297,6 +313,7 @@ include 'includes/header.php';
     <?php if (count($suivants) > 0) { ?>
         <h2>Changer le statut</h2>
         <form method="post">
+            <?php echo csrfField(); ?>
             <label for="nouveau_statut">Nouveau statut</label>
             <select name="nouveau_statut" id="nouveau_statut" required>
                 <?php foreach ($suivants as $s) { ?>
@@ -320,6 +337,7 @@ include 'includes/header.php';
     <?php if ($commande['statut_actuel'] !== 'annulée' && $commande['statut_actuel'] !== 'terminée' && $commande['statut_actuel'] !== 'terminee') { ?>
         <h2>Annuler la commande</h2>
         <form method="post">
+            <?php echo csrfField(); ?>
             <input type="hidden" name="action" value="annuler">
 
             <label for="motif_annulation">Motif d'annulation</label>
@@ -338,6 +356,7 @@ include 'includes/header.php';
         <h2>Modifier la commande</h2>
 
         <form method="post">
+            <?php echo csrfField(); ?>
             <input type="hidden" name="action" value="modifier">
 
             <label for="nombre_personnes">Nombre de personnes</label>

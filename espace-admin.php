@@ -3,11 +3,13 @@ require 'includes/auth.php';
 exigeRole(['administrateur']);
 require 'includes/db.php';
 require 'vendor/autoload.php';
+require 'includes/csrf.php';
 
 $erreur = '';
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $action = $_POST['action'] ?? '';
 
     if ($action === 'creer') {
@@ -110,6 +112,7 @@ include 'includes/header.php';
 
     <h2>Créer un employé</h2>
     <form method="post">
+        <?php echo csrfField(); ?>
         <input type="hidden" name="action" value="creer">
 
         <label for="nom">Nom</label>
@@ -143,6 +146,7 @@ include 'includes/header.php';
             </p>
             <?php if ((int) $e['actif'] === 1) { ?>
                 <form method="post">
+                    <?php echo csrfField(); ?>
                     <input type="hidden" name="action" value="desactiver">
                     <input type="hidden" name="id" value="<?php echo (int) $e['id']; ?>">
                     <button type="submit">Désactiver</button>

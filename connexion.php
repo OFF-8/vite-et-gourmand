@@ -1,8 +1,10 @@
 <?php
 session_start();
 require 'includes/db.php';
+require 'includes/csrf.php';
 $erreur = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $email = trim($_POST['email'] ?? '');
     $mot_de_passe = $_POST['mot_de_passe'] ?? '';
     $requete = $pdo->prepare('SELECT id, prenom, mot_de_passe, role, actif FROM utilisateur WHERE email = ?');
@@ -35,6 +37,7 @@ $emailSaisi = trim($_POST['email'] ?? '');
     <?php } ?>
     <p><a href="inscription.php">Créer un compte</a></p>
     <form method="post">
+        <?php echo csrfField(); ?>
         <p>
             <label for="email">E-mail</label>
             <input type="email" id="email" name="email" required

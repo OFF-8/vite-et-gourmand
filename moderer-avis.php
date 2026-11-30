@@ -2,11 +2,13 @@
 require 'includes/auth.php';
 exigeRole(['employe', 'administrateur']);
 require 'includes/db.php';
+require 'includes/csrf.php';
 
 $message = '';
 $erreur = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $avisId = (int) ($_POST['avis_id'] ?? 0);
     $decision = $_POST['decision'] ?? '';
 
@@ -57,6 +59,7 @@ include 'includes/header.php'; ?>
                 <p>Menu : <?php echo htmlspecialchars($unAvis['titre']); ?></p>
                 <p>Client : <?php echo htmlspecialchars($unAvis['prenom'] . ' ' . $unAvis['nom']); ?></p>
                 <form method="post">
+                    <?php echo csrfField(); ?>
                     <input type="hidden" name="avis_id" value="<?php echo (int) $unAvis['id']; ?>">
                     <button type="submit" name="decision" value="valide">Valider</button>
                     <button type="submit" name="decision" value="refuse">Refuser</button>

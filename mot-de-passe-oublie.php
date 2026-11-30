@@ -1,8 +1,11 @@
-<?php 
+<?php
+session_start();
 require 'includes/db.php';
 require 'vendor/autoload.php';
+require 'includes/csrf.php';
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $email = trim($_POST['email'] ?? '');
     $requete = $pdo->prepare('SELECT id, prenom FROM utilisateur WHERE email = ?');
     $requete->execute([$email]);
@@ -33,6 +36,7 @@ include 'includes/header.php'; ?>
         echo '<p>' . $message . '</p>';
     } ?>
     <form method="post">
+        <?php echo csrfField(); ?>
         <p>
             <label for="email">E-mail</label>
             <input type="email" id="email" name="email" required>

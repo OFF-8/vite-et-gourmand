@@ -2,6 +2,7 @@
 require 'includes/auth.php';
 exigeRole(['utilisateur']);
 require 'includes/db.php';
+require 'includes/csrf.php';
 
 function commandeTerminee(string $statut): bool
 {
@@ -11,6 +12,10 @@ function commandeTerminee(string $statut): bool
 $id = (int) ($_GET['id'] ?? 0);
 $erreur = '';
 $message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
+}
 
 $req = $pdo->prepare(
     'SELECT commande.*, menu.titre
@@ -90,6 +95,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $commande['statut_actuel'] === 'en 
 
             if ($update->rowCount() > 0) {
                 $message = 'Commande mise à jour.';
+                require_once 'includes/mongo.php';
+                if (!syncCommandeMongo($pdo, $id)) {
+                    $erreur = 'Modification enregistrée, mais la synchronisation MongoDB a échoué. Lancez php bin/sync-mongo.php';
+                }
             } else {
                 $erreur = 'Impossible de modifier cette commande.';
             }
@@ -124,6 +133,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $commande['statut_actuel'] === 'en 
 
                 $pdo->commit();
                 $message = 'Commande annulée.';
+                require_once 'includes/mongo.php';
+                if (!syncCommandeMongo($pdo, $id)) {
+                    $erreur = 'Annulation enregistrée, mais la synchronisation MongoDB a échoué. Lancez php bin/sync-mongo.php';
+                }
             } catch (Exception $e) {
                 $pdo->rollBack();
                 $erreur = "Impossible d'annuler la commande.";
@@ -204,6 +217,7 @@ include 'includes/header.php';
     <?php if ($commande['statut_actuel'] === 'en attente') { ?>
         <h2>Modifier la commande</h2>
         <form method="post">
+            <?php echo csrfField(); ?>
             <input type="hidden" name="action" value="modifier">
             <label for="adresse_prestation">Adresse de prestation</label>
             <input type="text" name="adresse_prestation" id="adresse_prestation" required
@@ -231,6 +245,7 @@ include 'includes/header.php';
 
         <h2>Annuler la commande</h2>
         <form method="post">
+            <?php echo csrfField(); ?>
             <input type="hidden" name="action" value="annuler">
             <label for="motif_annulation">Motif</label>
             <textarea name="motif_annulation" id="motif_annulation" required></textarea>
@@ -248,6 +263,7 @@ include 'includes/header.php';
             <p>État : <?php echo htmlspecialchars($avis['etat']); ?></p>
         <?php } else { ?>
             <form method="post">
+                <?php echo csrfField(); ?>
                 <input type="hidden" name="action" value="avis">
                 <label for="note">Note (1 à 5)</label>
                 <select name="note" id="note" required>

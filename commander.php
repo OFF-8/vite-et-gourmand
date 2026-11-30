@@ -2,6 +2,7 @@
 session_start();
 require 'includes/db.php';
 require 'vendor/autoload.php';
+require 'includes/csrf.php';
 
 $menuId = (int) ($_GET['menu_id'] ?? 0);
 
@@ -45,6 +46,7 @@ $nombrePersonnes = '';
 $kilometres = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $nom = trim($_POST['nom'] ?? '');
     $prenom = trim($_POST['prenom'] ?? '');
     $email = trim($_POST['email'] ?? '');
@@ -170,6 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php } ?>
     <p>Conditions : <?php echo htmlspecialchars($menu['conditions']); ?></p>
     <form method="post" action="commander.php?menu_id=<?php echo (int) $menu['id']; ?>" novalidate>
+        <?php echo csrfField(); ?>
 
         <label for="nom">Nom</label>
         <input type="text" name="nom" id="nom" required

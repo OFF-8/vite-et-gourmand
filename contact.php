@@ -1,10 +1,13 @@
 <?php
+session_start();
 require 'includes/db.php';
 require 'vendor/autoload.php';
+require 'includes/csrf.php';
 
 $message = '';
 $erreur = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigeCsrf();
     $titre = trim($_POST['titre'] ?? '');
     $description = trim($_POST['description'] ?? '');
     $email = trim($_POST['email'] ?? '');
@@ -47,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p><?php echo htmlspecialchars($message); ?></p>
     <?php } ?>
     <form action="contact.php" method="post">
+        <?php echo csrfField(); ?>
         <label for="email">Email</label>
         <input type="email" name="email" id="email" required>
         <label for="objet">Objet</label>
