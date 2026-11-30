@@ -103,6 +103,7 @@ CREATE TABLE commande (
     remise DECIMAL(10, 2),
     statut_actuel VARCHAR(50),
     materiel_prete TINYINT(1) DEFAULT 0,
+    restitution_materiel TINYINT(1) NOT NULL DEFAULT 0,
     motif_annulation TEXT,
     mode_contact_annulation VARCHAR(20),
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id),

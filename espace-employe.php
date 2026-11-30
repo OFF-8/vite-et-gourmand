@@ -65,6 +65,7 @@ include 'includes/header.php';
             <p>Prestation : <?php echo htmlspecialchars($c['date_prestation']); ?>
                 à <?php echo htmlspecialchars($c['heure']); ?></p>
             <p>Statut : <?php echo htmlspecialchars($c['statut_actuel']); ?></p>
+            <p><a href="detail-commande-employe.php?id=<?php echo (int) $c['id']; ?>">Voir et changer le statut</a></p>
         </article>
     <?php } ?>
 </main>
