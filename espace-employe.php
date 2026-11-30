@@ -37,7 +37,7 @@ include 'includes/header.php';
 ?>
 <main>
     <h1>Espace employé</h1>
-
+    <p><a href="moderer-avis.php">Modérer les avis</a></p>
     <h2>Commandes</h2>
     <form method="get" action="espace-employe.php">
         <label for="statut">Filtrer par statut</label>
