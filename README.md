@@ -1,26 +1,53 @@
-VITE ET GOURMAND 
+# Vite & Gourmand
 
-« Vite & Gourmand » est une entreprise constituée de deux personnes, Julie et José. Elle existe depuis 25 ans à Bordeaux, et propose leurs prestations pour tout événement.
+Application web de commande de menus traiteur (ECF).  
+Trello : https://trello.com/b/6aed087b01e731d85fcc1ae6
 
-Le but de l’application est de pouvoir montrer le menu aux visiteurs ainsi que permettre la
-commande.
-
-Lien Trello : https://trello.com/b/6aed087b01e731d85fcc1ae6
-
-## Installation
+## Installation locale
 
 ### Prérequis
-- XAMPP installé dans C:\Env\xamp. Démarrer Apache et MySQL.
-- PHP 8.2, Composer, MariaDB
-- MongoDB Atlas : la chaîne de connexion se place dans un fichier .env (ne pas la mettre sur GitHub)
-- Mailpit : lancer mailpit.exe, puis ouvrir http://127.0.0.1:8025
+- PHP 8.2+, Composer
+- XAMPP (`C:\Env\xamp`) : Apache + MySQL démarrés
+- Mailpit (`mailpit.exe`) → http://127.0.0.1:8025
+- Compte MongoDB Atlas
 
-### Lancer le projet
-Dans le dossier du projet : php -S localhost:8000
-(le site sera disponible à partir du ticket VG-07)
+### Étapes
+1. Cloner / ouvrir le projet, puis `composer install`
+2. Créer la base `vite_et_gourmand` et importer `sql/01_schema.sql` puis `sql/02_donnees.sql`
+3. Copier `.env.example` vers `.env` et renseigner au minimum `MONGODB_URI`
+4. Lancer : `php -S localhost:8000`
+5. (Optionnel) synchroniser Mongo : `php bin/sync-mongo.php`
 
-### Comptes de test
-José (administrateur) : jose.garcia@example.com / Mot de passe  : Admin1234!
-Julie (employé) : julie.martin@example.com / Mot de passe  : Admin1234!
-Pierre (utilisateur) : pierre.dubois@example.com / Mot de passe  : Admin1234!
-Marie (utilisateur) : marie.durand@example.com / Mot de passe  : Admin1234!
+### Variables d’environnement (local)
+
+Voir `.env.example`. En local, laisser :
+- `APP_ENV=local`
+- `APP_URL=http://localhost:8000`
+- `DB_*` vers MySQL XAMPP (souvent `root` / mot de passe vide)
+- `SMTP_HOST=127.0.0.1` et `SMTP_PORT=1025` (Mailpit, sans `SMTP_USER`)
+
+Ne jamais committer le fichier `.env`.
+
+### Comptes de test (mot de passe `Admin1234!`)
+| Rôle | E-mail |
+|------|--------|
+| Administrateur | jose.garcia@example.com |
+| Employé | julie.martin@example.com |
+| Utilisateur | pierre.dubois@example.com |
+| Utilisateur | marie.durand@example.com |
+
+## Déploiement (production)
+
+Voir le détail dans `docs/deploiement.md`.
+
+Résumé :
+1. Hébergeur PHP + MySQL (ex. Alwaysdata, o2switch) en **HTTPS**
+2. Déposer le code (sans `.env`, sans `vendor` si Composer est disponible sur l’hébergeur — sinon uploader `vendor/`)
+3. `composer install --no-dev` sur le serveur si possible
+4. Créer la base, importer `sql/01_schema.sql` et `sql/02_donnees.sql`
+5. Créer un `.env` **sur le serveur uniquement** avec `APP_ENV=production`, `APP_URL=https://ton-domaine…`, `DB_*`, `MONGODB_URI`, SMTP réel
+6. Dossier `uploads/` inscriptible
+7. `php bin/sync-mongo.php`
+8. Vérifier : inscription → commande → mail reçu → stats José
+
+Les mots de passe et URI réels ne figurent **pas** dans ce README.

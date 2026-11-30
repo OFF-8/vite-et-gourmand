@@ -16,15 +16,13 @@ if ($utilisateur) {
     $expire_le = date('Y-m-d H:i:s', strtotime('+1 hour'));
     $requete = $pdo->prepare('INSERT INTO reinitialisation (utilisateur_id, jeton, expire_le, utilise) VALUES (?, ?, ?, ?)');
     $requete->execute([$utilisateur['id'], $jeton, $expire_le, 0]);
+    require_once 'includes/mailer.php';
     $mail = new PHPMailer\PHPMailer\PHPMailer(true);
-            $mail->isSMTP();
-            $mail->Host = '127.0.0.1';
-            $mail->Port = 1025;
-            $mail->SMTPAuth = false;
-            $mail->setFrom('contact@vite-et-gourmand.test', 'Vite & Gourmand');
+            configurerMail($mail);
             $mail->addAddress($email);
             $mail->Subject = 'Réinitialisation du mot de passe';
-            $mail->Body = 'Bonjour ' . $utilisateur['prenom'] . "\n\nCliquez sur ce lien:\nhttp://localhost:8000/reinitialiser.php?jeton=" . $jeton;
+            $mail->Body = 'Bonjour ' . $utilisateur['prenom'] . "\n\nCliquez sur ce lien:\n"
+                . urlApp('reinitialiser.php?jeton=' . $jeton);
             $mail->send();
     $message = 'Un email a été envoyé pour réinitialiser votre mot de passe.';
 

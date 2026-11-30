@@ -230,15 +230,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($nouveau === 'terminée' || $nouveau === 'en attente du retour de matériel') {
                     try {
+                        require_once 'includes/mailer.php';
                         $mail = new PHPMailer\PHPMailer\PHPMailer(true);
-                        $mail->isSMTP();
-                        $mail->Host = '127.0.0.1';
-                        $mail->Port = 1025;
-                        $mail->SMTPAuth = false;
-                        $mail->CharSet = 'UTF-8';
-                        $mail->setFrom('contact@vite-et-gourmand.test', 'Vite & Gourmand');
+                        configurerMail($mail);
                         $mail->addAddress($commande['email'], $commande['prenom'] . ' ' . $commande['nom']);
-                        $lien = 'http://localhost:8000/detail-commande.php?id=' . $id;
+                        $lien = urlApp('detail-commande.php?id=' . $id);
 
                         if ($nouveau === 'terminée') {
                             $mail->Subject = 'Votre avis sur la commande #' . $id;

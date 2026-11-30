@@ -128,12 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erreur = 'Commande enregistrée, mais la synchronisation MongoDB a échoué. Lancez php bin/sync-mongo.php';
             }
 
+            require_once 'includes/mailer.php';
             $mail = new PHPMailer\PHPMailer\PHPMailer(true);
-            $mail->isSMTP();
-            $mail->Host = '127.0.0.1';
-            $mail->Port = 1025;
-            $mail->SMTPAuth = false;
-            $mail->setFrom('contact@vite-et-gourmand.test', 'Vite & Gourmand');
+            configurerMail($mail);
             $mail->addAddress($email);
             $mail->Subject = 'Confirmation de commande — ' . $titreMenu;
             $mail->Body =

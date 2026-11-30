@@ -54,13 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     1
                 ]);
 
+                require_once 'includes/mailer.php';
                 $mail = new PHPMailer\PHPMailer\PHPMailer(true);
-                $mail->isSMTP();
-                $mail->Host = '127.0.0.1';
-                $mail->Port = 1025;
-                $mail->SMTPAuth = false;
-                $mail->CharSet = 'UTF-8';
-                $mail->setFrom('contact@vite-et-gourmand.test', 'Vite & Gourmand');
+                configurerMail($mail);
                 $mail->addAddress($email);
                 $mail->Subject = 'Compte employé — Vite & Gourmand';
                 $mail->Body =

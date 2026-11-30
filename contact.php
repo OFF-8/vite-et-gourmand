@@ -25,13 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
         $insert->execute([$titre, $description, $email, $date]);
 
+        require_once 'includes/mailer.php';
         $mail = new PHPMailer\PHPMailer\PHPMailer(true);
-        $mail->isSMTP();
-        $mail->Host = '127.0.0.1';
-        $mail->Port = 1025;
-        $mail->SMTPAuth = false;
-        $mail->setFrom('contact@vite-et-gourmand.test', 'Vite & Gourmand');
-        $mail->addAddress('jose.garcia@example.com');
+        configurerMail($mail);
+        $mail->addAddress(env('CONTACT_EMAIL', 'jose.garcia@example.com'));
+        $mail->addReplyTo($email);
         $mail->Subject = 'Contact : ' . $titre;
         $mail->Body = "E-mail du visiteur : $email\n\n$description";
         $mail->send();
