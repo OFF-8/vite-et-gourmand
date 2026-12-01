@@ -1,36 +1,20 @@
-# Accessibilité (RGAA) — parcours vérifiés
+﻿# Accessibilité (RGAA)
 
-Couleurs des contenus courants :
-- texte `#1F1A17` sur fond `#F7F3EB`
-- texte blanc sur `#8C2F39` (header, footer, boutons)
+J'ai surtout travaillé les parcours visiteur / client : accueil, liste des menus, fiche menu, page commander.
 
-Focus clavier : contour visible (`:focus-visible`). Lien d’évitement « Aller au contenu » vers `#contenu`.
+## Ce que j'ai corrigé
 
-## 1. Accueil (`index.php`)
+- couleurs : texte `#1F1A17` sur fond `#F7F3EB`, blanc sur `#8C2F39` pour le bandeau / boutons
+- un seul `h1` par page sur ces parcours
+- labels reliés aux champs (`for` / `id`)
+- focus clavier visible
+- lien « Aller au contenu »
+- sur la commande : si le nombre de personnes est trop bas, l'erreur est à côté du champ avec `aria-invalid`
+- images de la galerie : `alt` = même texte que la légende sous l'image
 
-- Un seul `h1` (« Vite & Gourmand »)
-- Navigation au clavier dans l’ordre visuel
-- Sections équipe / avis avec titres `h2` / `h3`
-- Résultat : OK
+## Comment j'ai vérifié
 
-## 2. Liste des menus (`menus.php`)
+Au clavier (Tab), sans souris, sur les 4 pages.
+Menu responsive : bouton Menu avec `aria-expanded`.
 
-- Un seul `h1` (« Nos menus »)
-- Chaque filtre a un `label` lié (`for` / `id`)
-- Cartes avec `h2` pour le titre du menu
-- Résultat : OK
-
-## 3. Fiche menu (`fiche-menu.php`)
-
-- Un seul `h1` (titre du menu)
-- Galerie : chaque image a un `alt` identique à la `figcaption` (légende)
-- Résultat : OK
-
-## 4. Commande (`commander.php`)
-
-- Un seul `h1`
-- Labels liés à tous les champs
-- Erreur « nombre de personnes » affichée à côté du champ avec `aria-invalid` et `aria-describedby`
-- Résultat : OK
-
-
+Ce n'est pas un audit RGAA complet de tout le site, mais les parcours demandés sont couverts.

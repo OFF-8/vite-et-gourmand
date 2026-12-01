@@ -2,58 +2,42 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Charte graphique — Vite & Gourmand</title>
+  <title>Charte — Vite & Gourmand</title>
   <style>
-    body { font-family: "Segoe UI", sans-serif; color: #1F1A17; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
-    h1, h2 { font-family: Georgia, "Cormorant Garamond", serif; }
-    .swatch { display: inline-block; width: 6rem; height: 4rem; margin-right: 0.5rem; border: 1px solid #ccc; vertical-align: middle; }
-    .row { margin: 1rem 0; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border: 1px solid #8C2F39; padding: 0.5rem; }
-    .maquette { border: 2px dashed #8C2F39; min-height: 8rem; padding: 1rem; margin: 0.75rem 0; background: #F7F3EB; }
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; color: #1F1A17; }
+    h1, h2 { font-family: Georgia, serif; color: #8C2F39; }
+    .carre { display: inline-block; width: 80px; height: 50px; border: 1px solid #999; margin-right: 8px; vertical-align: middle; }
+    .slot { border: 1px dashed #8C2F39; min-height: 120px; margin: 10px 0; padding: 10px; background: #F7F3EB; }
   </style>
 </head>
 <body>
-  <h1>Charte graphique — Vite &amp; Gourmand</h1>
+  <h1>Charte graphique</h1>
 
-  <h2>1. Palette (contenus courants)</h2>
-  <p>Couples retenus pour le contraste (RGAA) :</p>
-  <div class="row">
-    <span class="swatch" style="background:#F7F3EB"></span>
-    Fond <code>#F7F3EB</code> — texte <code>#1F1A17</code>
-  </div>
-  <div class="row">
-    <span class="swatch" style="background:#8C2F39"></span>
-    Accent / header / boutons <code>#8C2F39</code> — texte blanc <code>#FFFFFF</code>
-  </div>
+  <h2>Couleurs</h2>
+  <p>
+    <span class="carre" style="background:#F7F3EB"></span> Fond #F7F3EB<br><br>
+    <span class="carre" style="background:#1F1A17"></span> Texte #1F1A17<br><br>
+    <span class="carre" style="background:#8C2F39"></span> Bordeaux #8C2F39 (header, boutons) + texte blanc
+  </p>
 
-  <h2>2. Typographies</h2>
-  <table>
-    <tr><th>Usage</th><th>Police</th></tr>
-    <tr><td>Titres (h1–h6, logo)</td><td>Cormorant Garamond / Georgia (serif)</td></tr>
-    <tr><td>Texte courant, navigation</td><td>Segoe UI / sans-serif système</td></tr>
-  </table>
-
-  <h2>3. Composants</h2>
+  <h2>Polices</h2>
   <ul>
-    <li>Logo texte « Vite &amp; Gourmand » en serif, clair sur bandeau bordeaux.</li>
-    <li>Boutons et CTA : fond <code>#8C2F39</code>, texte blanc, focus visible.</li>
-    <li>Lien d’évitement « Aller au contenu ».</li>
-    <li>Cartes menu : titre en h2, lien « Voir le détail ».</li>
+    <li>Titres : Georgia / Cormorant Garamond (serif)</li>
+    <li>Texte : Segoe UI / Arial</li>
   </ul>
 
-  <h2>4. Maquettes desktop (à coller / exporter)</h2>
-  <p>Insérer ici 3 captures ou exports Figma (accueil, liste menus, fiche ou commande).</p>
-  <div class="maquette">[Maquette desktop 1 — Accueil]</div>
-  <div class="maquette">[Maquette desktop 2 — Liste des menus]</div>
-  <div class="maquette">[Maquette desktop 3 — Fiche menu ou commande]</div>
+  <h2>Maquettes desktop</h2>
+  <p>Coller ici 3 images (accueil, menus, fiche ou commande).</p>
+  <div class="slot">Desktop 1</div>
+  <div class="slot">Desktop 2</div>
+  <div class="slot">Desktop 3</div>
 
-  <h2>5. Maquettes mobile (à coller / exporter)</h2>
-  <p>Insérer 3 captures en largeur mobile (menu hamburger, liste, formulaire).</p>
-  <div class="maquette">[Maquette mobile 1]</div>
-  <div class="maquette">[Maquette mobile 2]</div>
-  <div class="maquette">[Maquette mobile 3]</div>
+  <h2>Maquettes mobile</h2>
+  <p>Coller ici 3 images mobile.</p>
+  <div class="slot">Mobile 1</div>
+  <div class="slot">Mobile 2</div>
+  <div class="slot">Mobile 3</div>
 
-  <p><em>Pour le PDF jury : Ctrl+P → Enregistrer au format PDF → docs/charte.pdf</em></p>
+  <p><small>Export PDF : Ctrl+P → Enregistrer au format PDF.</small></p>
 </body>
 </html>

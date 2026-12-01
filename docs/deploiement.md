@@ -1,73 +1,53 @@
-# Déploiement — VG-33
+# Déploiement
 
-## Objectif
+## But
 
-Site accessible en **HTTPS**, mails réels, MongoDB Atlas, statistiques admin.
+Avoir le site en **HTTPS**, avec de vrais mails, MySQL et Mongo Atlas.
 
 ## Hébergeur
 
-Choisir un hébergeur PHP 8.2+ avec MySQL (ex. Alwaysdata, o2switch, Hostinger selon consignes ECF).
+L’annexe cite plusieurs exemples (fly.io, Heroku, Azure, Vercel…).  
+Mon appli est en **PHP + MySQL**, donc je parte plutôt sur un hébergeur PHP classique (Alwaysdata, o2switch, etc.) ou Azure App Service.  
+Vercel est surtout pensé pour du JS/Node : je ne l’utilise pas pour ce projet.
 
-## Checklist
+Mongo reste sur **Atlas**. Les mails en prod passent par un SMTP réel (plus Mailpit).
 
-### 1. Préparer le code
-- [ ] `composer install --no-dev` (ou uploader le dossier `vendor/`)
-- [ ] Vérifier que `.env` n’est **pas** dans le dépôt (présent dans `.gitignore`)
-- [ ] Garder `.env.example` comme modèle
+## Étapes prévues
 
-### 2. Base MySQL
-- [ ] Créer une base et un utilisateur MySQL sur l’hébergeur
-- [ ] Importer `sql/01_schema.sql`
-- [ ] Importer `sql/02_donnees.sql`
-
-### 3. Fichier `.env` sur le serveur (ne pas le committer)
+1. Créer l’hébergement + la base MySQL  
+2. Envoyer le code (`composer install --no-dev` si possible)  
+3. Importer `sql/schema.sql` puis `sql/seed.sql`  
+4. Créer un `.env` **sur le serveur** (pas sur GitHub) :
 
 ```env
 APP_ENV=production
-APP_URL=https://VOTRE-DOMAINE.tld
+APP_URL=https://MON-DOMAINE
 
-DB_HOST=…          # fourni par l’hébergeur
-DB_NAME=…
-DB_USER=…
-DB_PASS=…
+DB_HOST=...
+DB_NAME=...
+DB_USER=...
+DB_PASS=...
 
-MONGODB_URI=mongodb+srv://…
+MONGODB_URI=...
 
-SMTP_HOST=…        # SMTP hébergeur ou service (Brevo, Mailgun…)
+SMTP_HOST=...
 SMTP_PORT=587
-SMTP_USER=…
-SMTP_PASS=…
+SMTP_USER=...
+SMTP_PASS=...
 SMTP_SECURE=tls
-MAIL_FROM=noreply@VOTRE-DOMAINE.tld
-MAIL_FROM_NAME=Vite & Gourmand
-CONTACT_EMAIL=votre.vraie@adresse.fr
+MAIL_FROM=...
+CONTACT_EMAIL=...
 ```
 
-`APP_ENV=production` masque l’affichage des erreurs PHP (`display_errors=0`).
+5. Droits d’écriture sur `uploads/`  
+6. `php bin/sync-mongo.php`  
+7. Tester : créer un compte, commander, recevoir le mail, voir les stats José  
 
-### 4. Fichiers et droits
-- [ ] Uploader le projet à la racine web (ou pointer le vhost vers le dossier)
-- [ ] Créer / rendre inscriptible `uploads/`
-- [ ] Activer HTTPS (Let’s Encrypt / certificat hébergeur)
+## URL
 
-### 5. MongoDB
-- [ ] Autoriser l’IP du serveur (ou `0.0.0.0/0` le temps du jury, puis restreindre)
-- [ ] Lancer `php bin/sync-mongo.php` en SSH ou équivalent
+À remplir une fois en ligne :
 
-### 6. Tests de recette (critères d’acceptation)
-- [ ] L’accueil s’ouvre en `https://…`
-- [ ] Création d’un compte avec une **vraie** adresse mail
-- [ ] Commande d’un menu → mail de confirmation reçu
-- [ ] Connexion José → page Statistiques à jour après sync / nouvelle commande
+- URL : _______________________________  
+- Date : _______________________________  
 
-## URL publique
-
-À renseigner ici après mise en ligne :
-
-- **URL** : _https://…_
-- **Date de mise en ligne** : _…_
-
-## Notes
-
-- Mailpit ne s’utilise qu’en local.
-- Les identifiants de production ne doivent figurer que dans le `.env` du serveur et le dossier jury hors Git si exigé.
+Les mots de passe et clés ne sont **pas** dans ce fichier.

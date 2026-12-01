@@ -1,51 +1,38 @@
-# Sécurité et RGPD — relecture VG-32
+# Sécurité et RGPD
 
-## Requêtes SQL (PDO)
+Petit point sur ce qui est en place dans le code.
 
-- Toutes les écritures et lectures paramétrées passent par `PDO::prepare` + `execute` avec des placeholders `?`.
-- Aucune concaténation de `$_POST` / `$_GET` dans une requête SQL.
-- Les `query()` sans paramètre (listes fixes : menus, ids pour sync) ne reçoivent pas d’entrée utilisateur.
+## SQL
+
+Les requêtes qui utilisent des données du formulaire passent par `prepare` / `execute`. Je n’ai pas collé du `$_POST` dans une requête en clair.
 
 ## Mots de passe
 
-- Création / réinitialisation / compte employé : `password_hash(..., PASSWORD_DEFAULT)` (préfixe `$2y$`).
-- Vérification : `password_verify`.
-- Les mails (bienvenue, reset, confirmation commande, compte employé) **ne contiennent jamais** le mot de passe en clair. Le reset envoie uniquement un lien à usage unique.
+`password_hash` à l’inscription, à la création d’employé et au reset. Vérif avec `password_verify`.  
+Les mails ne contiennent **pas** le mot de passe (même pour un nouvel employé : José le donne à part).
 
 ## CSRF
 
-- Jeton en session (`includes/csrf.php`) : `csrfField()` dans chaque formulaire POST, `exigeCsrf()` au début de chaque traitement POST.
-- Pages couvertes : connexion, inscription, contact, mot de passe oublié / réinitialisation, commande, détail client, détail employé, modération avis, admin employés.
+Fichier `includes/csrf.php`. Chaque formulaire en POST envoie un jeton, et le PHP vérifie avant de traiter.  
+Si le jeton est faux → message d’erreur / refus.
 
-## Sessions et rôles
+## Droits
 
-- `includes/auth.php` → `exigeRole([...])` sur les pages privées (espace client, employé, admin, détail commande, stats, export).
-- Accès refusé via `acces-refuse.php` si le rôle ne correspond pas.
-- Compte `actif = 0` : connexion refusée (`connexion.php`).
+`exigeRole()` sur les pages privées (client, employé, admin).  
+Un compte avec `actif = 0` ne peut plus se connecter.
 
 ## Uploads
 
-- Helper `includes/upload.php` → `enregistrerImageUpload()` :
-  - types MIME réels : JPEG, PNG, WebP uniquement ;
-  - taille max 2 Mo ;
-  - nom de fichier aléatoire ;
-  - destination sous `uploads/` ;
-  - refus sans écriture disque si contrôle échoué.
-- À utiliser pour tout futur upload de plat / menu (pas d’écriture directe de `$_FILES`).
-
-## MongoDB
-
-- URI dans `.env` (hors Git). Échec Mongo après succès MySQL : message utilisateur + script `php bin/sync-mongo.php`.
+Fonction dans `includes/upload.php` : uniquement JPEG / PNG / WebP, max 2 Mo, sinon le fichier n’est pas enregistré.
 
 ## RGPD
 
-- Mentions légales : finalités, base légale, durée, droits.
-- Contact : case de consentement obligatoire.
-- Portabilité : `export-donnees.php` (JSON profil + commandes + avis du compte connecté uniquement), lien depuis « Mon espace ».
+- Mentions légales : à quoi servent les données, droits
+- Case à cocher sur le contact
+- Export JSON depuis « Mon espace » (`export-donnees.php`) : profil + commandes + avis du compte connecté seulement
 
-## À vérifier avant la soutenance
+## À retester avant de rendre
 
-1. Soumettre un formulaire sans jeton CSRF (devrait échouer).
-2. Contrôler en base qu’un hash commence par `$2y$`.
-3. Tester l’export JSON en tant que Pierre : aucune donnée d’un autre compte.
-4. Appeler `enregistrerImageUpload` avec un `.txt` ou un fichier &gt; 2 Mo : refus.
+- un POST sans jeton CSRF
+- un hash en base qui commence bien par `$2y$`
+- l’export en tant que Pierre (pas les données de Marie)

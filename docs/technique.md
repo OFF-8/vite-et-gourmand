@@ -1,109 +1,50 @@
-# Documentation technique — Vite & Gourmand
+# Doc technique — Vite & Gourmand
 
-## 1. Stack
+## Stack
 
-| Couche | Choix |
-|--------|--------|
-| Langage | PHP 8.2+ |
-| BDD relationnelle | MySQL / MariaDB (PDO, requêtes préparées) |
-| BDD documentaire | MongoDB Atlas (statistiques / CA) |
-| Front | HTML, CSS, JS (Chart.js en local) |
-| Mail | PHPMailer — Mailpit en local, SMTP en production |
-| Dépendances | Composer (`mongodb/mongodb`, `phpmailer/phpmailer`) |
+J’ai fait le site en **PHP** avec **PDO** pour MySQL, comme dans l’exemple de l’annexe Studi.
 
-Pas de framework MVC : pages PHP à la racine + `includes/` (auth, csrf, db, mailer, mongo, upload).
+- Front : HTML, CSS, un peu de JS (filtres menus + Chart.js pour le graphique)
+- MySQL : commandes, menus, comptes, avis…
+- MongoDB Atlas : copie des commandes pour les stats de José
+- Mails : PHPMailer (Mailpit en local)
 
-## 2. Installation
+Pas de framework. Les pages sont des fichiers `.php` à la racine, et les trucs partagés sont dans `includes/` (connexion BDD, auth, CSRF, mail, Mongo).
 
-Voir le `README.md` à la racine (local) et `docs/deploiement.md` (production).
+## Install en local
 
-Fichiers SQL livrés :
-- `sql/schema.sql` (alias de `01_schema.sql`)
-- `sql/seed.sql` (alias de `02_donnees.sql`)
+C’est dans le README. En gros :
 
-## 3. Modèle de données réel et écarts (justification PROJ-02 / VG-08)
+1. `composer install`
+2. créer la base, lancer `sql/schema.sql` puis `sql/seed.sql`
+3. copier `.env.example` en `.env` (surtout `MONGODB_URI`)
+4. `php -S localhost:8000`
+5. Mailpit pour voir les mails
 
-Tables principales : `theme`, `regime`, `utilisateur`, `menu`, `plat`, `allergene`, `menu_plat`, `plat_allergene`, `image_menu`, `horaire`, `commande`, `historique_statut`, `avis`, `message_contact`, `reinitialisation`.
+## Écarts avec le MCD de l’annexe
 
-### Écarts par rapport à l’annexe
+Le schéma de l’annexe ne couvrait pas tout le sujet (annulation, historique, reset mdp, etc.). J’ai adapté :
 
-| Besoin métier | Choix retenu | Pourquoi |
-|---------------|--------------|----------|
-| Identité complète | `utilisateur.nom`, adresse, GSM, etc. | Inscription et facturation |
-| Désactivation | `utilisateur.actif` | Compte employé / RGPD |
-| Conditions menu | `menu.conditions`, `precautions`, `stock` | Affichage fiche + commande |
-| Type de plat | `plat.type` (`entree` / `plat` / `dessert`) | Ordre d’affichage |
-| Galerie | `image_menu.chemin` (pas de BLOB) | Perf, déploiement simple |
-| Thème / régime | FK `theme_id`, `regime_id` (pas de texte libre) | Filtres cohérents |
-| Suivi | `historique_statut` | Parcours employé / client |
-| Annulation | `motif_annulation`, `mode_contact_annulation` | Preuve de contact |
-| Livraison | `ville`, `adresse_prestation`, `kilometres` | Calcul prix |
-| Avis | `avis.commande_id` UNIQUE, `note`, `etat` | Un avis / commande, modération |
-| Mot de passe | `VARCHAR(255)` + `password_hash` | Sécurité |
-| Prix | `DECIMAL(10,2)` | Exactitude monétaire |
-| Reset MDP | table `reinitialisation` (jeton, expiration) | Flux « oublié » |
+- `utilisateur` : j’ai mis `nom`, `actif`, et le `role` en texte (`utilisateur` / `employe` / `administrateur`) au lieu d’une table `role` à part — plus simple pour l’ECF
+- `menu` : `conditions`, `precautions`, `stock` ; thème et régime en clés étrangères (pas en texte libre)
+- `plat.type` : entrée / plat / dessert
+- photos : chemin de fichier (`image_menu`), pas un BLOB
+- `historique_statut` pour le suivi
+- sur la commande : ville, adresse, km, motif d’annulation, contact
+- `avis` lié à une seule commande (`commande_id` unique) + `etat` pour la modération
+- table `reinitialisation` pour le mot de passe oublié
+- mots de passe en `VARCHAR(255)` avec `password_hash`
+- prix en `DECIMAL(10,2)`
 
-Rôle : stocké en `VARCHAR` sur `utilisateur` (`utilisateur` / `employe` / `administrateur`) plutôt qu’une table `role` séparée — suffisant pour l’ECF, moins de jointures.
+## Diagrammes
 
-## 4. Diagramme de cas d’utilisation
+Voir `docs/diagrammes/` :
 
-```mermaid
-flowchart LR
-  Visiteur --> ConsulterMenus
-  Visiteur --> VoirFiche
-  Visiteur --> Contacter
-  Visiteur --> SInscrire
-  Client --> SeConnecter
-  Client --> Commander
-  Client --> SuivreCommande
-  Client --> ModifierAnnuler
-  Client --> DeposerAvis
-  Client --> ExporterDonnees
-  Employe --> ListerCommandes
-  Employe --> ChangerStatut
-  Employe --> ModerAvis
-  Admin --> GererEmployes
-  Admin --> VoirStats
-```
+- cas d’utilisation (`cas-utilisation.mmd`)
+- séquence d’une commande (`sequence-commande.mmd`)
 
-Fichier source : `docs/diagrammes/cas-utilisation.mmd` (à exporter en PNG pour le PDF jury si besoin).
+Je les ai faits en Mermaid. Pour le dossier papier / PDF, il faudra les exporter en image si le jury le demande.
 
-## 5. Diagramme de séquence — passer une commande
+## Déploiement
 
-```mermaid
-sequenceDiagram
-  actor Client
-  participant Page as commander.php
-  participant MySQL
-  participant Mongo as MongoDB
-  participant Mail as SMTP/Mailpit
-
-  Client->>Page: POST formulaire (+ CSRF)
-  Page->>Page: Contrôle rôle + stock + personnes
-  Page->>MySQL: BEGIN
-  Page->>MySQL: INSERT commande (en attente)
-  Page->>MySQL: INSERT historique_statut
-  Page->>MySQL: UPDATE menu.stock - 1
-  Page->>MySQL: COMMIT
-  Page->>Mongo: upsert document commandes
-  Page->>Mail: confirmation
-  Page-->>Client: Message succès
-```
-
-Fichier source : `docs/diagrammes/sequence-commande.mmd`.
-
-## 6. Déploiement
-
-Étapes résumées (détail : `docs/deploiement.md`) :
-
-1. Hébergeur PHP 8.2 + MySQL, HTTPS  
-2. Import `schema.sql` + `seed.sql`  
-3. `.env` production (`APP_ENV`, `APP_URL`, `DB_*`, `MONGODB_URI`, SMTP)  
-4. `composer install --no-dev`, dossier `uploads/` inscriptible  
-5. `php bin/sync-mongo.php`  
-6. Recette : inscription → commande → mail → stats admin  
-
-## 7. Sécurité et accessibilité
-
-- `docs/securite.md` — PDO, CSRF, hash, rôles, uploads, RGPD  
-- `docs/accessibilite.md` — parcours RGAA vérifiés  
+Voir `docs/deploiement.md`. En résumé : hébergeur PHP + MySQL, HTTPS, `.env` en production, Mongo Atlas, SMTP réel, dossier `uploads` en écriture.
