@@ -4,40 +4,72 @@
   <meta charset="UTF-8">
   <title>Charte — Vite & Gourmand</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; color: #1F1A17; }
-    h1, h2 { font-family: Georgia, serif; color: #8C2F39; }
-    .carre { display: inline-block; width: 80px; height: 50px; border: 1px solid #999; margin-right: 8px; vertical-align: middle; }
-    .slot { border: 1px dashed #8C2F39; min-height: 120px; margin: 10px 0; padding: 10px; background: #F7F3EB; }
+    body { font-family: "Segoe UI", Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #2D2424; background: #FAF6F0; }
+    h1, h2 { font-family: Georgia, serif; color: #4A1F2B; }
+    .carre { display: inline-block; width: 80px; height: 50px; border: 1px solid #E8E0D8; margin-right: 8px; vertical-align: middle; }
+    figure { margin: 1.25rem 0 2rem; padding: 0; }
+    figcaption { font-size: 0.95rem; margin-top: 0.5rem; color: #6C757D; }
+    .desktop img { display: block; width: 100%; height: auto; border: 1px solid #E8E0D8; background: #fff; }
+    .mobile { text-align: center; }
+    .mobile img { display: inline-block; width: 360px; max-width: 100%; height: auto; border: 1px solid #E8E0D8; border-radius: 16px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+    .mobile figcaption { text-align: center; }
+    .note { background: #fff; border: 1px solid #E8E0D8; padding: 0.75rem 1rem; margin-bottom: 1.5rem; }
+    @media print {
+      body { background: #fff; }
+      figure { break-inside: avoid; }
+      .note { display: none; }
+      .mobile img { width: 280px; }
+    }
   </style>
 </head>
 <body>
-  <h1>Charte graphique</h1>
+  <h1>Charte graphique — Vite &amp; Gourmand</h1>
+  <p class="note">Site : https://veg-ecf.alwaysdata.net</p>
 
   <h2>Couleurs</h2>
   <p>
-    <span class="carre" style="background:#F7F3EB"></span> Fond #F7F3EB<br><br>
-    <span class="carre" style="background:#1F1A17"></span> Texte #1F1A17<br><br>
-    <span class="carre" style="background:#8C2F39"></span> Bordeaux #8C2F39 (header, boutons) + texte blanc
+    <span class="carre" style="background:#4A1F2B"></span> Bordeaux foncé #4A1F2B — header, footer, hero<br><br>
+    <span class="carre" style="background:#682C3E"></span> Bordeaux #682C3E — boutons, panneaux<br><br>
+    <span class="carre" style="background:#C9A227"></span> Doré #C9A227 — accents<br><br>
+    <span class="carre" style="background:#FAF6F0"></span> Crème #FAF6F0 — fond de page<br><br>
+    <span class="carre" style="background:#2D2424"></span> Texte #2D2424 — corps de texte<br><br>
+    <span class="carre" style="background:#FFFFFF; border:1px solid #E8E0D8"></span> Blanc #FFFFFF — cartes, boutons<br><br>
+    <span class="carre" style="background:#6C757D"></span> Gris secondaire #6C757D — sous-titres<br><br>
+    <span class="carre" style="background:#E8E0D8"></span> Gris bordure #E8E0D8 — cartes, séparateurs
   </p>
 
   <h2>Polices</h2>
   <ul>
-    <li>Titres : Georgia / Cormorant Garamond (serif)</li>
-    <li>Texte : Segoe UI / Arial</li>
+    <li>Titres : Cormorant Garamond (serif)</li>
+    <li>Texte : Segoe UI</li>
   </ul>
 
   <h2>Maquettes desktop</h2>
-  <p>Coller ici 3 images (accueil, menus, fiche ou commande).</p>
-  <div class="slot">Desktop 1</div>
-  <div class="slot">Desktop 2</div>
-  <div class="slot">Desktop 3</div>
+  <figure class="desktop">
+    <img src="maquettes/desktop-accueil.png" alt="Maquette desktop accueil">
+    <figcaption>Desktop 1 — Accueil</figcaption>
+  </figure>
+  <figure class="desktop">
+    <img src="maquettes/desktop-connexion.png" alt="Maquette desktop connexion">
+    <figcaption>Desktop 2 — Connexion</figcaption>
+  </figure>
+  <figure class="desktop">
+    <img src="maquettes/desktop-menus.png" alt="Maquette desktop menus">
+    <figcaption>Desktop 3 — Menus</figcaption>
+  </figure>
+  <figure class="desktop">
+    <img src="maquettes/wireframe-accueil-desktop.png" alt="Wireframe desktop accueil">
+    <figcaption>Wireframe — Accueil bureau</figcaption>
+  </figure>
 
   <h2>Maquettes mobile</h2>
-  <p>Coller ici 3 images mobile.</p>
-  <div class="slot">Mobile 1</div>
-  <div class="slot">Mobile 2</div>
-  <div class="slot">Mobile 3</div>
-
-  <p><small>Export PDF : Ctrl+P → Enregistrer au format PDF.</small></p>
+  <figure class="mobile">
+    <img src="maquettes/mobile-accueil.png" alt="Maquette mobile accueil">
+    <figcaption>Mobile 1 — Accueil</figcaption>
+  </figure>
+  <figure class="mobile">
+    <img src="maquettes/mobile-menus.png" alt="Maquette mobile menus">
+    <figcaption>Mobile 2 — Menus</figcaption>
+  </figure>
 </body>
 </html>

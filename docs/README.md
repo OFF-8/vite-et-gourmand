@@ -1,15 +1,13 @@
 # Dossier à rendre
 
-| Doc | Fichier | À finir de mon côté |
-|-----|---------|---------------------|
-| Manuel | `manuel.html` → PDF | coller l’URL du site |
-| Charte | `charte.html` → PDF | coller mes 6 maquettes |
-| Technique | `technique.md` | ok |
-| Projet / Trello | `gestion-projet.md` | ok |
-| Sécu | `securite.md` | ok |
-| RGAA | `accessibilite.md` | ok |
-| Déploiement | `deploiement.md` | URL après mise en ligne |
+Voici ce qu’il y a dans ce dossier :
 
-Trello : https://trello.com/b/6aed087b01e731d85fcc1ae6  
+- Manuel utilisateur : `manuel.html` et `manuel.pdf`
+- Charte graphique + maquettes Figma : `charte.html`, `charte.pdf`, dossier `maquettes/`
+- Doc technique : `technique.md` (+ diagrammes dans `diagrammes/`)
+- Suivi de projet : `gestion-projet.md`
+- Sécu / RGPD : `securite.md`
+- Déploiement : `deploiement.md`
 
-Pour les PDF : ouvrir le `.html` dans Chrome → Ctrl+P → Enregistrer en PDF.
+Site en ligne : https://veg-ecf.alwaysdata.net  
+Trello : https://trello.com/b/6aed087b01e731d85fcc1ae6

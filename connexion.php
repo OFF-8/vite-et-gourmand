@@ -30,27 +30,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 include 'includes/header.php';
 $emailSaisi = trim($_POST['email'] ?? '');
 ?>
-<main id="contenu">
-    <h1>Se connecter</h1>
-    <?php if ($erreur !== '') { ?>
-        <p class="erreur-champ" id="err-connexion" role="alert"><?php echo htmlspecialchars($erreur); ?></p>
-    <?php } ?>
-    <p><a href="inscription.php">Créer un compte</a></p>
-    <form method="post">
-        <?php echo csrfField(); ?>
-        <p>
-            <label for="email">E-mail</label>
+<main id="contenu" class="page-auth">
+    <div class="bloc-auth">
+        <h1>Connexion</h1>
+        <?php if ($erreur !== '') { ?>
+            <p class="erreur-champ" id="err-connexion" role="alert"><?php echo htmlspecialchars($erreur); ?></p>
+        <?php } ?>
+        <form method="post">
+            <?php echo csrfField(); ?>
+            <label for="email">Email</label>
             <input type="email" id="email" name="email" required
                 value="<?php echo htmlspecialchars($emailSaisi); ?>"
                 <?php echo $erreur !== '' ? 'aria-invalid="true" aria-describedby="err-connexion"' : ''; ?>>
-        </p>
-        <p>
+
             <label for="mot_de_passe">Mot de passe</label>
             <input type="password" id="mot_de_passe" name="mot_de_passe" required
                 <?php echo $erreur !== '' ? 'aria-invalid="true" aria-describedby="err-connexion"' : ''; ?>>
-        </p>
-        <button type="submit">Se connecter</button>
-    </form>
-    <p><a href="mot-de-passe-oublie.php">Mot de passe oublié</a></p>
+
+            <p class="liens-auth">
+                <a href="inscription.php">Créer un compte</a>
+                <span aria-hidden="true"> · </span>
+                <a href="mot-de-passe-oublie.php">Mot de passe oublié</a>
+            </p>
+
+            <button type="submit" class="btn btn-plein">Se connecter</button>
+        </form>
+    </div>
 </main>
 <?php include 'includes/footer.php'; ?>

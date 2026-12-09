@@ -35,11 +35,11 @@ $statuts = [
 
 include 'includes/header.php';
 ?>
-<main>
+<main id="contenu">
     <h1>Espace employé</h1>
     <p><a href="moderer-avis.php">Modérer les avis</a></p>
     <h2>Commandes</h2>
-    <form method="get" action="espace-employe.php">
+    <form class="filtre-statut" method="get" action="espace-employe.php">
         <label for="statut">Filtrer par statut</label>
         <select name="statut" id="statut">
             <option value="">Tous les statuts</option>
@@ -50,7 +50,7 @@ include 'includes/header.php';
                 </option>
             <?php } ?>
         </select>
-        <button type="submit">Filtrer</button>
+        <button type="submit" class="btn">Filtrer</button>
     </form>
 
     <?php if (count($commandes) === 0) { ?>
@@ -58,7 +58,7 @@ include 'includes/header.php';
     <?php } ?>
 
     <?php foreach ($commandes as $c) { ?>
-        <article>
+        <article class="ligne-commande">
             <h3>Commande #<?php echo (int) $c['id']; ?> — <?php echo htmlspecialchars($c['titre']); ?></h3>
             <p>Client : <?php echo htmlspecialchars($c['prenom'] . ' ' . $c['nom']); ?>
                 (<?php echo htmlspecialchars($c['email']); ?>)</p>

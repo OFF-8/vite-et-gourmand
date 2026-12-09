@@ -1,5 +1,3 @@
-USE vite_et_gourmand;
-
 INSERT INTO theme (nom) VALUES 
 ('Noël'),
 ('Pâques'),
@@ -128,4 +126,5 @@ INSERT INTO historique_statut (commande_id, statut_actuel, date_heure) VALUES
 (1, 'terminee', '2026-10-15 19:30:00');
 
 INSERT INTO avis (commande_id, note, commentaire, etat) VALUES
-(1, 5, 'Excellente prestation, nous recommanderons.', 'valide');
+(1, 5, 'Excellente prestation, nous recommanderons.', 'valide'),
+(2, 4, 'Très bon menu, livraison ponctuelle. Un peu plus de sauce aurait été parfait.', 'valide');

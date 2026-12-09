@@ -39,26 +39,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <?php include 'includes/header.php'; ?>
-<main>
+<main id="contenu">
     <h1>Nous contacter</h1>
     <?php if ($erreur !== '') { ?>
-        <p><?php echo htmlspecialchars($erreur); ?></p>
+        <p class="erreur-champ" role="alert"><?php echo htmlspecialchars($erreur); ?></p>
     <?php } ?>
     <?php if ($message !== '') { ?>
         <p><?php echo htmlspecialchars($message); ?></p>
     <?php } ?>
-    <form action="contact.php" method="post">
+    <form class="form-contact" action="contact.php" method="post">
         <?php echo csrfField(); ?>
+
         <label for="email">Email</label>
-        <input type="email" name="email" id="email" required>
+        <input type="email" name="email" id="email" required
+            value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
+
         <label for="objet">Objet</label>
-        <input type="text" name="titre" id="objet" required>
+        <input type="text" name="titre" id="objet" required
+            value="<?php echo htmlspecialchars($_POST['titre'] ?? ''); ?>">
 
         <label for="message">Message</label>
-        <textarea name="description" id="message" required></textarea>
-        <input type="checkbox" id="rgpd" name="rgpd" required>
-        <label for="rgpd">J’accepte que mes données servent à me recontacter.</label>
-        <button type="submit" name="submit">Envoyer</button>
+        <textarea name="description" id="message" required><?php echo htmlspecialchars($_POST['description'] ?? ''); ?></textarea>
+
+        <p class="champ-rgpd">
+            <input type="checkbox" id="rgpd" name="rgpd" value="1" required>
+            <label for="rgpd">J’accepte que mes données servent à me recontacter.</label>
+        </p>
+
+        <button type="submit" class="btn">Envoyer</button>
     </form>
 </main>
 <?php include 'includes/footer.php'; ?>

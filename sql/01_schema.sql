@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS vite_et_gourmand CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-USE vite_et_gourmand;
 
 CREATE TABLE theme (
     id INT AUTO_INCREMENT PRIMARY KEY,

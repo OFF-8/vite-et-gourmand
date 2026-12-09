@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Valide et enregistre un upload image (JPEG, PNG, WebP, max 2 Mo).
- * Retourne le chemin relatif servi, ou null + message d'erreur.
- */
 function enregistrerImageUpload(array $fichier, string $dossierRelatif, ?string &$erreur = null): ?string
 {
     $erreur = null;

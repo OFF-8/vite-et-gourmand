@@ -1,4 +1,5 @@
 .env
+bin/.env
 vendor/
 .idea/
 node_modules/

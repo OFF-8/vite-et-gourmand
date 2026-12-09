@@ -14,34 +14,14 @@ $debut = trim($_GET['debut'] ?? '');
 $fin = trim($_GET['fin'] ?? '');
 
 try {
-    $collection = collectionCommandes();
-
     $statutsAnnules = ['annulée', 'annulee'];
 
-    $pipelineGraphique = [
-        ['$match' => ['statut' => ['$nin' => $statutsAnnules]]],
-        [
-            '$group' => [
-                '_id' => '$menuId',
-                'titreMenu' => ['$first' => '$titreMenu'],
-                'nombre' => ['$sum' => 1],
-            ],
-        ],
-        ['$sort' => ['titreMenu' => 1]],
-    ];
-
-    foreach ($collection->aggregate($pipelineGraphique) as $doc) {
-        $labels[] = $doc['titreMenu'] ?? ('Menu #' . $doc['_id']);
-        $counts[] = (int) $doc['nombre'];
+    foreach (mongoStatsGraphique() as $doc) {
+        $labels[] = $doc['titreMenu'] ?? ('Menu #' . ($doc['_id'] ?? '?'));
+        $counts[] = (int) ($doc['nombre'] ?? 0);
     }
 
-    foreach ($collection->distinct('menuId') as $mid) {
-        $exemple = $collection->findOne(['menuId' => (int) $mid]);
-        $menusFiltres[] = [
-            'id' => (int) $mid,
-            'titre' => $exemple['titreMenu'] ?? ('Menu #' . $mid),
-        ];
-    }
+    $menusFiltres = mongoMenusFiltres();
 
     if ($debut !== '' && $fin !== '' && $fin < $debut) {
         $erreur = 'La date de fin doit être postérieure ou égale à la date de début.';
@@ -58,20 +38,7 @@ try {
             $matchCa['dateCommande'] = ['$lte' => $fin];
         }
 
-        $pipelineCa = [
-            ['$match' => $matchCa],
-            [
-                '$group' => [
-                    '_id' => null,
-                    'total' => ['$sum' => '$montant'],
-                ],
-            ],
-        ];
-
-        $caTotal = 0.0;
-        foreach ($collection->aggregate($pipelineCa) as $doc) {
-            $caTotal = round((float) $doc['total'], 2);
-        }
+        $caTotal = mongoChiffreAffaires($matchCa);
     }
 } catch (Throwable $e) {
     $erreur = 'Impossible de lire MongoDB : ' . $e->getMessage();
