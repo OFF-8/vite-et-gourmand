@@ -1,26 +1,33 @@
 # Sécurité / RGPD
 
-Ce que j’ai mis en place.
+Ce que j’ai mis en place sur le projet.
 
-**SQL**  
-Les formulaires passent par des requêtes préparées (`prepare` / `execute`).  
-Je n’ai pas mis du `$_POST` direct dans les requêtes.
+## SQL
 
-**Mots de passe**  
+Requêtes préparées (`prepare` / `execute`).  
+Pas de `$_POST` collé direct dans les requêtes.
+
+## Mots de passe
+
 Hash avec `password_hash`, vérif avec `password_verify`.  
-Les mails ne contiennent jamais le mot de passe.
+Les mails ne contiennent jamais le mot de passe en clair.
 
-**CSRF**  
-Fichier `includes/csrf.php`. Sur chaque POST il y a un jeton, sinon ça refuse.
+## CSRF
 
-**Droits**  
-`exigeRole()` sur les pages privées.  
-Si le compte est désactivé (`actif = 0`), plus de connexion.
+Fichier `includes/csrf.php`.  
+Sur chaque formulaire en POST il y a un jeton ; s’il est faux, la page refuse.
 
-**Uploads**  
-Que JPEG / PNG / WebP, max 2 Mo (`includes/upload.php`).
+## Droits
 
-**RGPD**  
-- mentions légales
-- case à cocher sur le contact
-- export des données depuis Mon espace (`export-donnees.php`) — uniquement le compte connecté
+`exigeRole()` sur les pages privées (client, employé, admin).  
+Un compte désactivé (`actif = 0`) ne peut plus se connecter.
+
+## Uploads
+
+Uniquement JPEG / PNG / WebP, max 2 Mo (`includes/upload.php`).
+
+## RGPD
+
+- page mentions légales
+- case à cocher sur le formulaire de contact
+- export des données depuis Mon espace (`export-donnees.php`) — seulement pour le compte connecté

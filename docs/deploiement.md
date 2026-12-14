@@ -2,7 +2,7 @@
 
 ## Hébergeur
 
-L’annexe parlait de fly.io / Vercel. Mon projet c’est du PHP + MySQL, donc j’ai pris **Alwaysdata** (offre gratuite, HTTPS inclus).  
+L’énnoncer parlait de fly.io / Vercel. Mon projet c’est du PHP + MySQL, donc j’ai pris **Alwaysdata** (offre gratuite, HTTPS inclus).  
 Mongo reste sur Atlas. Les mails partent via le SMTP Alwaysdata.
 
 Compte : `VEG-ECF`  

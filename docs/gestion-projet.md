@@ -3,29 +3,25 @@
 ## Outils
 
 - Trello : https://trello.com/b/6aed087b01e731d85fcc1ae6
-- Git avec `main` et `develop`
-- branches `feature/VG-…` quand je pouvais
+- Git : branches `main` et `develop`
+- Branches `feature/VG-…` pour les tickets
 
-## Organisation
+## Comment j’ai avancé
 
-J’ai suivi les tickets du backlog (VG-01, VG-02…).  
-L’idée c’était d’avancer petit à petit : un truc qui marche, puis le suivant.
+J’ai suivi le backlog (VG-01, VG-02…).  
+Je faisais une chose à la fois : dès que ça marchait, je passais à la suite.
 
-En gros dans l’ordre :
-- mise en place + SQL + inscription / connexion
-- menus + commande
-- espaces client / employé / admin
+Ordre à peu près suivi :
+- mise en place, SQL, inscription / connexion
+- menus et commande
+- espaces client, employé, admin
 - sécu, déploiement, dossier à rendre
 
 Sur Trello je déplaçais les cartes au fur et à mesure.  
-Dans Git j’essayais de mettre le numéro du ticket dans le commit (VG-26, VG-32…).
+Dans les commits j’essayais de mettre le numéro du ticket (VG-26, VG-32…).  
+Parfois j’ai mis plusieurs tickets sur la même branche, c’était plus simple.
 
-Parfois j’ai regroupé plusieurs tickets sur une même branche, c’était plus simple.
+## Livrables
 
-## Dans ce dossier
-
-- manuel utilisateur (html + pdf)
-- charte + maquettes Figma (html + pdf)
-- doc technique
-- sécurité
-- déploiement
+Le détail des docs est dans `README.md` de ce dossier  
+(manuel, charte, technique, sécu, déploiement…).

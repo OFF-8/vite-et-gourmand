@@ -6,29 +6,31 @@ Site en ligne : https://veg-ecf.alwaysdata.net
 Trello : https://trello.com/b/6aed087b01e731d85fcc1ae6  
 Dossier à rendre : dans `docs/` (manuel, charte, technique, etc.)
 
-## En local
+## Stack
+PHP + MySQL (PDO), un peu de JS, Chart.js pour les stats.  
+MongoDB Atlas pour les statistiques.  
+Mails avec PHPMailer (Mailpit en local).
 
-Il faut PHP, Composer, XAMPP (MySQL), Mailpit, et un compte Mongo Atlas.
-
+## Lancer en local
+Besoin de : PHP, Composer, XAMPP (MySQL), Mailpit, compte Mongo Atlas.
 1. `composer install`
-2. Créer la base `vite_et_gourmand`, importer `sql/01_schema.sql` puis `sql/02_donnees.sql`
-3. Copier `.env.example` en `.env` (surtout `MONGODB_URI`)
-4. `php -S localhost:8000`
-5. Mailpit sur http://127.0.0.1:8025 pour voir les mails
-
-En local : `APP_ENV=local`, MySQL XAMPP, SMTP vers Mailpit (`127.0.0.1:1025`).  
+2. Créer la base `vite_et_gourmand`
+3. Importer `sql/01_schema.sql` puis `sql/02_donnees.sql`
+4. Copier `.env.example` → `.env` (surtout `MONGODB_URI`)
+5. `php -S localhost:8000`
+6. Mailpit : http://127.0.0.1:8025
+En local : `APP_ENV=local`, SMTP vers `127.0.0.1:1025`.  
 Ne pas committer le `.env`.
 
 ## Comptes de test
-
 Mot de passe pour tous : `Admin1234!`
+Rôle  Email 
 
-- José (admin) : jose.garcia@example.com
-- Julie (employée) : julie.martin@example.com
-- Pierre (client) : pierre.dubois@example.com
-- Marie (cliente) : marie.durand@example.com
+Admin (José) jose.garcia@example.com |
+Employée (Julie) julie.martin@example.com 
+Client (Pierre) pierre.dubois@example.com 
+Cliente (Marie) marie.durand@example.com 
 
 ## Déploiement
-
-J’ai mis le détail dans `docs/deploiement.md`.  
-Alwaysdata (PHP + MySQL), `.env` sur le serveur, Mongo Atlas, SMTP Alwaysdata, puis tests (commande, mail, stats).
+Détail dans `docs/deploiement.md`.  
+Hébergé sur Alwaysdata (PHP + MySQL), Mongo sur Atlas, mails via SMTP Alwaysdata.
