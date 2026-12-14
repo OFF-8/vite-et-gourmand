@@ -26,7 +26,7 @@ Ne pas committer le `.env`.
 Mot de passe pour tous : `Admin1234!`
 Rôle  Email 
 
-Admin (José) jose.garcia@example.com |
+Admin (José) jose.garcia@example.com 
 Employée (Julie) julie.martin@example.com 
 Client (Pierre) pierre.dubois@example.com 
 Cliente (Marie) marie.durand@example.com 

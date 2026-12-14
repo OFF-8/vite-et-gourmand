@@ -33,7 +33,7 @@ include 'includes/header.php';
             <div class="mini-cards">
                 <p class="mini-card">25+<br>ANS D'EXPERIENCE</p>
                 <p class="mini-card">100%<br>FAIT MAISON</p>
-                <p class="mini-card">BDX<br>LIVRAISON LOCAL</p>
+                <p class="mini-card">Bordeaux<br>LIVRAISON LOCAL</p>
             </div>
         </article>
     </section>

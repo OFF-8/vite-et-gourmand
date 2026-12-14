@@ -539,6 +539,35 @@ select[aria-invalid="true"] {
   margin: 0 0 0.35rem;
 }
 
+.galerie-menu {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+@media (min-width: 700px) {
+  .galerie-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.galerie-menu figure {
+  margin: 0;
+}
+
+.galerie-menu img {
+  display: block;
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+}
+
+.galerie-menu figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--gris);
+}
+
 figure img {
   max-width: 100%;
   height: auto;

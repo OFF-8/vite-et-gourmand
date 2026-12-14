@@ -36,17 +36,18 @@ if (!$menu) {
 <main id="contenu">
     <h1><?php echo htmlspecialchars($menu['titre']); ?></h1>
     <p><?php echo htmlspecialchars($menu['description']); ?></p>
-    <?php
-    $numero = 1;
-    foreach ($images as $img) {
-        $legende = $menu['titre'] . ' — photo ' . $numero;
-        $numero++;
-        ?>
-        <figure>
-            <img src="<?php echo htmlspecialchars($img['chemin']); ?>"
-                 alt="<?php echo htmlspecialchars($legende); ?>">
-            <figcaption><?php echo htmlspecialchars($legende); ?></figcaption>
-        </figure>
+    <?php if (count($images) > 0) { ?>
+        <div class="galerie-menu">
+            <?php foreach ($images as $img) {
+                $legende = $menu['titre'];
+                ?>
+                <figure>
+                    <img src="<?php echo htmlspecialchars($img['chemin']); ?>"
+                         alt="<?php echo htmlspecialchars($legende); ?>">
+                    <figcaption><?php echo htmlspecialchars($legende); ?></figcaption>
+                </figure>
+            <?php } ?>
+        </div>
     <?php } ?>
     <h2>Thème</h2>
     <p><?php echo $menu['theme']; ?></p>
