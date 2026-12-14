@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Rattrapage : réécrit toutes les commandes MySQL dans MongoDB (upsert).
- * Usage : php bin/sync-mongo.php
- */
 
 require __DIR__ . '/../includes/db.php';
 require __DIR__ . '/../includes/mongo.php';

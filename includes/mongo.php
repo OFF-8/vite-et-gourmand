@@ -12,9 +12,7 @@ function mongoViaNode(): bool
     return !extension_loaded('mongodb');
 }
 
-/**
- * Appelle bin/mongo-cli.js et renvoie le JSON décodé, ou null.
- */
+
 function mongoNode(string $action, ?string $payloadJson = null): ?array
 {
     $script = dirname(__DIR__) . '/bin/mongo-cli.js';
@@ -66,10 +64,7 @@ function collectionCommandes(): MongoDB\Collection
     return $collection;
 }
 
-/**
- * Upsert d'une commande MySQL vers MongoDB.
- * Retourne true si OK, false si échec (MySQL déjà validé).
- */
+
 function syncCommandeMongo(PDO $pdo, int $commandeId): bool
 {
     try {
@@ -114,9 +109,7 @@ function syncCommandeMongo(PDO $pdo, int $commandeId): bool
     }
 }
 
-/**
- * Stats graphique : [ ['titreMenu'=>..., 'nombre'=>...], ... ]
- */
+
 function mongoStatsGraphique(): array
 {
     $pipeline = [
@@ -147,9 +140,7 @@ function mongoStatsGraphique(): array
     return $out;
 }
 
-/**
- * Menus distincts pour le filtre CA.
- */
+
 function mongoMenusFiltres(): array
 {
     if (mongoViaNode()) {
@@ -169,9 +160,7 @@ function mongoMenusFiltres(): array
     return $menus;
 }
 
-/**
- * Chiffre d'affaires selon filtres.
- */
+
 function mongoChiffreAffaires(array $matchCa): float
 {
     $pipeline = [

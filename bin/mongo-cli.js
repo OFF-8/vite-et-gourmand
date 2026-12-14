@@ -1,8 +1,4 @@
-#!/usr/bin/env node
-/**
- * Accès MongoDB sans extension PHP (Alwaysdata Free).
- * Usage : node bin/mongo-cli.js <commande> [json...]
- */
+
 const fs = require('fs');
 const path = require('path');
 const { MongoClient } = require('mongodb');

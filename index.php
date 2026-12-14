@@ -17,24 +17,45 @@ include 'includes/header.php';
 ?>
 <main id="contenu">
     <section class="hero">
-        <h1>Vite & Gourmand</h1>
-        <p>Traiteur à Bordeaux — menus sur mesure pour vos événements.</p>
+        <article>
+        <p id="badge">TRAITEUR À BORDEAUX DEPUIS 25 ANS</p>
+        <p id="fondateurs">Julie & José</p>
+        <h1>Vite &amp; <span class="titre-dore">Gourmand</span></h1>
+        <p class="description">Des menus raffinés et généreux pour vos réceptions : Noël, Pâques, anniversaire événements professionnels.</p>
         <p class="hero-actions">
             <a class="btn" href="menus.php">Découvrir nos menus</a>
             <a class="btn btn-secondaire" href="contact.php">Nous contacter</a>
         </p>
+        </article>
+
+        <article class="multi-card">
+            <h2>L'art de recevoir</h2>       
+            <div class="mini-cards">
+                <p class="mini-card">25+<br>ANS D'EXPERIENCE</p>
+                <p class="mini-card">100%<br>FAIT MAISON</p>
+                <p class="mini-card">BDX<br>LIVRAISON LOCAL</p>
+            </div>
+        </article>
     </section>
 
     <section class="equipe" aria-labelledby="titre-equipe">
-        <h2 id="titre-equipe">L'équipe</h2>
-        <div>
-            <h3>Julie — Responsable de cuisine</h3>
-            <p>Passionnée par la gastronomie, Julie veille à la qualité des plats et à la sélection de produits frais pour vous proposer une cuisine généreuse et soignée.</p>
-        </div>
-        <div>
-            <h3>José — Responsable de l'établissement</h3>
-            <p>José coordonne l'organisation et le service afin de garantir une expérience fiable, agréable et adaptée à chaque client.</p>
-        </div>
+        <article class="carte-equipe">
+            <img src="assets/images/julie.jpg" alt="Julie, responsable de cuisine">
+            <div class="presentation">
+                <h3>Julie</h3>
+                <p class="role">Responsable de cuisine</p>
+                <p class="description">Passionnée par la gastronomie, Julie veille à la qualité des plats et à la sélection de produits frais pour vous proposer une cuisine généreuse et soignée.</p>
+            </div>
+        </article>
+
+        <article class="carte-equipe">
+            <img src="assets/images/jose.jpg" alt="José, responsable de l'établissement">
+            <div class="presentation">
+                <h3>José</h3>
+                <p class="role">Responsable de l'établissement</p>
+                <p class="description">José coordonne l'organisation et le service afin de garantir une expérience fiable, agréable et adaptée à chaque client.</p>
+            </div>
+        </article>
     </section>
 
     <section class="atouts" aria-labelledby="titre-atouts">

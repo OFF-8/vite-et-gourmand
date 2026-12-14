@@ -13,7 +13,7 @@ Ce qui est partagé (BDD, auth, CSRF, mail, Mongo) est dans `includes/`.
 ## En local
 
 1. `composer install`
-2. créer la base, lancer `sql/schema.sql` puis `sql/seed.sql`
+2. créer la base, lancer `sql/01_schema.sql` puis `sql/02_donnees.sql`
 3. copier `.env.example` → `.env` (surtout Mongo)
 4. `php -S localhost:8000`
 5. Mailpit ouvert pour voir les mails

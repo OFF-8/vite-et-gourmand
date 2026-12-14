@@ -72,7 +72,8 @@ footer a {
 
 header .logo {
   font-family: var(--font-titres);
-  font-size: 1.6rem;
+  font-size: 48px;
+  font-weight: bold;
   color: var(--dore);
   text-decoration: none;
 }
@@ -93,27 +94,72 @@ h4,
 h5,
 h6 {
   font-family: var(--font-titres);
-  color: var(--texte);
 }
 
 main {
-  max-width: 60rem;
+  max-width: 80%;
   margin: 0 auto;
   padding: 1.75rem 1.5rem 2.5rem;
 }
 
 .hero {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
   margin-bottom: 2rem;
   padding: 2rem 1.5rem;
   background-color: var(--bordeaux-fonce);
   color: var(--blanc);
+  border-radius: 20px;
 }
 
 .hero h1 {
   font-family: var(--font-titres);
-  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-size: 64px;
   margin: 0 0 0.5rem;
   color: var(--blanc);
+}
+
+.hero .multi-card {
+  min-height: 22.9rem;
+}
+
+.multi-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid var(--dore);
+  border-radius: 16px;
+  padding: 1.5rem;
+  background-color: var(--bordeaux);
+}
+
+.multi-card h2 {
+  color: var(--dore);
+  margin: 0;
+  border-bottom: 1px solid var(--dore);
+  padding-bottom: 0.75rem;
+  font-family: var(--font-titres);
+}
+
+.mini-cards {
+  display: flex;
+  gap: 1rem;
+}
+
+.mini-card {
+  flex: 1;
+  margin: 0;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  background-color: var(--bordeaux-fonce);
+  border-radius: 12px;
+  color: var(--blanc);
+}
+
+.titre-dore {
+  color: var(--dore);
 }
 
 .hero p {
@@ -126,16 +172,35 @@ main {
   gap: 0.75rem;
 }
 
+#badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem; /* un peu d’air autour du texte */
+  margin: 0 0 0.75rem;
+  background-color: var(--dore);
+  color: var(--bordeaux);
+  font-weight: bold;
+  font-size: 12px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+#fondateurs {
+  color: var(--dore);
+  font-family: var(--font-titres);
+  font-size: 20px;
+}
 .btn,
 button {
   display: inline-block;
   background-color: var(--bordeaux);
   color: var(--blanc);
   border: none;
-  padding: 0.55rem 1.1rem;
+  padding: 10px 30px 10px 30px;
   text-decoration: none;
   cursor: pointer;
   font-family: var(--font-texte);
+  font-size: 15px;
 }
 
 .hero .btn {
@@ -159,10 +224,69 @@ button:focus-visible {
   outline-color: var(--texte);
 }
 
+a.btn {
+  border-radius: 40px;
+  font-weight: bold;
+}
+
+p.description {
+  color: var(--gris);
+  font-size: 15px;
+  width: 61%;
+  margin-bottom: 30px;
+}
+
+.hero p.description,
+.presentation p.description {
+  color: rgba(255, 255, 255, 0.88);
+  width: 100%;
+  max-width: 36rem;
+}
+
+.role {
+  color: var(--dore);
+  font-family: var(--font-titres);
+}
+
 .equipe {
   display: grid;
   gap: 1.25rem;
-  margin-bottom: 2rem;
+}
+
+@media (min-width: 900px) {
+  .equipe {
+    grid-template-columns: 1fr 1fr;
+  }
+  .equipe > h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+.carte-equipe {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 352px;
+}
+
+.carte-equipe img {
+  width: 50%;
+  object-fit: cover;
+}
+
+.presentation {
+  width: 50%;
+  background-color: var(--bordeaux-fonce);
+  color: var(--blanc);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.presentation .role {
+  color: var(--dore);
 }
 
 @media (min-width: 700px) {
@@ -217,6 +341,9 @@ button:focus-visible {
 
 .carte-menu-accueil h3 {
   margin: 0 0 0.35rem;
+  font-family: var(--font-texte);
+  color: var(--bordeaux);
+  font-size: 20px;
 }
 
 .bandeau {
@@ -465,7 +592,18 @@ footer p {
   }
 
   .hero {
+    flex-direction: column;
+    align-items: stretch;
     padding: 1.5rem 1rem;
+  }
+
+  .hero .multi-card {
+    min-height: 0;
+    width: 100%;
+  }
+
+  .mini-cards {
+    flex-direction: column;
   }
 
   .hero-actions {

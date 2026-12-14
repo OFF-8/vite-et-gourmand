@@ -3,9 +3,7 @@
 require_once __DIR__ . '/env.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
-/**
- * Configure un PHPMailer selon .env (Mailpit en local, SMTP réel en production).
- */
+
 function configurerMail(PHPMailer\PHPMailer\PHPMailer $mail): void
 {
     chargerEnv();

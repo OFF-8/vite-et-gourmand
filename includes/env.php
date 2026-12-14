@@ -1,8 +1,6 @@
 <?php
 
-/**
- * Charge le fichier .env à la racine du projet (clé=valeur).
- */
+
 function chargerEnv(): void
 {
     static $charge = false;
